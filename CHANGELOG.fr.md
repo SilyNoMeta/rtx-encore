@@ -2,6 +2,14 @@
 
 *[English](CHANGELOG.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.5.1
+
+- **ReShade avec add-ons sous DirectX 12.** Correction du crash au lancement de la 2.5.0 quand ReShade 6.8 avec add-ons (RenoDX) est installé et que le jeu utilise DLSS Super Resolution, constaté dans The Blood of Dawnwalker, Monster Hunter Wilds, Microsoft Flight Simulator 2024, The Witcher 3, Stellar Blade, Phantom Blade Zero et Black Myth: Wukong. Super Resolution et Ray Reconstruction enregistrent désormais sur la liste de commandes qui correspond au périphérique sur lequel le runtime NVIDIA a démarré : Townfall continue de fonctionner avec Ray Reconstruction activé ou non. Merci à [Goulmort, TheSuppaOnion et à tous ceux qui ont envoyé des logs](https://github.com/SilyNoMeta/rtx-encore/issues/135), et à [RankFTW pour Townfall](https://github.com/SilyNoMeta/rtx-encore/issues/133).
+- **Pilotes NVIDIA 621.35 et 621.40.** Smooth Motion et les routes Tensor reconnaissent ces deux pilotes.
+- **XeSS et XeFG sous Vulkan.** Meilleure prise en charge des entrées du jeu dans davantage d’hôtes Vulkan : exposition neutre pour les images LDR, profondeur flottante 32 bits échantillonnée, qualité de mise à l’échelle demandée conservée et rectangles de scène actifs pour les guides du jeu de XeFG.
+
+Le mainteneur a vérifié le correctif ReShade dans The Blood of Dawnwalker et SILENT HILL: Townfall. D’autres jeux peuvent se comporter différemment.
+
 ## 2.5.0
 
 - **Mise à l’échelle spatiale MWSR.** MoonlightWeb Super Resolution rejoint NIS et FSR 1 et devient le moteur spatial par défaut. Il prend en charge le SDR et le HDR sous DirectX 11, DirectX 12 et sur les chemins Vulkan compatibles. MWSR est développé par Bruno Martin.

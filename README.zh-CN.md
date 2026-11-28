@@ -34,11 +34,11 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 </div>
 
-## 最新版本 2.5.0
+## 最新版本 2.5.1
 
-**MWSR 空间缩放、Vulkan XeSS 和 XeFG 改进，以及 RDR2 和 ReShade 兼容性修复。**
+**修复 2.5.0 在使用 DLSS 的 DirectX 12 游戏中搭配 ReShade 插件（RenoDX）时的启动崩溃，并支持 NVIDIA 621.35 和 621.40 驱动。**
 
-**[下载 2.5.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.0)** · [版本说明](CHANGELOG.zh-CN.md#250) · [Hub 2.5.0](https://github.com/SilyNoMeta/rtx-encore-hub/releases/tag/v2.5.0)
+**[下载 2.5.1](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.1)** · [版本说明](CHANGELOG.zh-CN.md#251) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore 是一个独立的实验性模组，与 NVIDIA 没有关联，也未获得 NVIDIA 的认可。

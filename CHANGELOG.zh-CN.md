@@ -2,6 +2,14 @@
 
 *[English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)*
 
+## 2.5.1
+
+- **DirectX 12 下带插件的 ReShade。** 修复了 2.5.0 在安装带插件（RenoDX）的 ReShade 6.8 且游戏使用 DLSS 超分辨率时的启动崩溃，涉及 The Blood of Dawnwalker、Monster Hunter Wilds、Microsoft Flight Simulator 2024、The Witcher 3、Stellar Blade、Phantom Blade Zero 和 Black Myth: Wukong。超分辨率和光线重建现在会在与 NVIDIA 运行时启动所用设备相匹配的命令列表上记录，因此 Townfall 无论是否开启光线重建都能继续运行。感谢 [Goulmort、TheSuppaOnion 以及所有提供日志的用户](https://github.com/SilyNoMeta/rtx-encore/issues/135)，并感谢 [RankFTW 提供 Townfall 的信息](https://github.com/SilyNoMeta/rtx-encore/issues/133)。
+- **NVIDIA 621.35 和 621.40 驱动。** Smooth Motion 和 Tensor 路径可识别这两个驱动。
+- **Vulkan 上的 XeSS 和 XeFG。** 在更多 Vulkan 宿主中更好地处理游戏输入：LDR 图像使用中性曝光、支持采样的 32 位浮点深度、保留所请求的缩放质量，并为 XeFG 游戏引导使用有效场景矩形。
+
+维护者已在 The Blood of Dawnwalker 和 SILENT HILL: Townfall 中验证了 ReShade 修复。其他游戏的表现可能不同。
+
 ## 2.5.0
 
 - **MWSR 空间缩放。** MoonlightWeb Super Resolution 与 NIS 和 FSR 1 一起提供，并成为默认空间缩放引擎。它支持 DirectX 11、DirectX 12 和兼容 Vulkan 路径上的 SDR 和 HDR。MWSR 由 Bruno Martin 开发。
