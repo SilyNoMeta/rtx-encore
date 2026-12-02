@@ -2,6 +2,13 @@
 
 *[English](CHANGELOG.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.5.2
+
+- **NVIDIA 621.47.** Ajoute la prise en charge de Smooth Motion sur RTX 20 (DirectX 12), RTX 30 et RTX 40/50, ainsi que la reconnaissance du pilote pour l’accélération Tensor expérimentale de XeSS et XeFG.
+- **Rendu neuronal Vulkan.** Corrige un problème de compatibilité qui empêchait l’activation du rendu neuronal dans No Man’s Sky avec ReShade 6.8. Merci à [sweddd pour le signalement](https://github.com/SilyNoMeta/rtx-encore/issues/141).
+
+Smooth Motion a été vérifié avec des sondes sur RTX 4090. Le correctif Vulkan a été vérifié par des tests automatisés. Les essais en jeu du correctif et de l’accélération Tensor XeSS/XeFG sur 621.47 restent à faire.
+
 ## 2.5.1
 
 - **ReShade avec add-ons sous DirectX 12.** Correction du crash au lancement de la 2.5.0 quand ReShade 6.8 avec add-ons (RenoDX) est installé et que le jeu utilise DLSS Super Resolution, constaté dans The Blood of Dawnwalker, Monster Hunter Wilds, Microsoft Flight Simulator 2024, The Witcher 3, Stellar Blade, Phantom Blade Zero et Black Myth: Wukong. Super Resolution et Ray Reconstruction enregistrent désormais sur la liste de commandes qui correspond au périphérique sur lequel le runtime NVIDIA a démarré : Townfall continue de fonctionner avec Ray Reconstruction activé ou non. Merci à [Goulmort, TheSuppaOnion et à tous ceux qui ont envoyé des logs](https://github.com/SilyNoMeta/rtx-encore/issues/135), et à [RankFTW pour Townfall](https://github.com/SilyNoMeta/rtx-encore/issues/133).

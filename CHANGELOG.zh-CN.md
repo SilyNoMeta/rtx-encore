@@ -2,6 +2,13 @@
 
 *[English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)*
 
+## 2.5.2
+
+- **NVIDIA 621.47。** 在 RTX 20（DirectX 12）、RTX 30 和 RTX 40/50 上支持 Smooth Motion，并为实验性的 XeSS 和 XeFG Tensor 加速识别此驱动。
+- **Vulkan 神经渲染。** 修复《无人深空》搭配 ReShade 6.8 时神经渲染无法启用的兼容性问题。感谢 [sweddd 的反馈](https://github.com/SilyNoMeta/rtx-encore/issues/141)。
+
+Smooth Motion 已在 RTX 4090 上通过驱动探针检查，Vulkan 修复已通过自动化测试。Vulkan 修复和 621.47 上的 XeSS/XeFG Tensor 加速仍待游戏内验证。
+
 ## 2.5.1
 
 - **DirectX 12 下带插件的 ReShade。** 修复了 2.5.0 在安装带插件（RenoDX）的 ReShade 6.8 且游戏使用 DLSS 超分辨率时的启动崩溃，涉及 The Blood of Dawnwalker、Monster Hunter Wilds、Microsoft Flight Simulator 2024、The Witcher 3、Stellar Blade、Phantom Blade Zero 和 Black Myth: Wukong。超分辨率和光线重建现在会在与 NVIDIA 运行时启动所用设备相匹配的命令列表上记录，因此 Townfall 无论是否开启光线重建都能继续运行。感谢 [Goulmort、TheSuppaOnion 以及所有提供日志的用户](https://github.com/SilyNoMeta/rtx-encore/issues/135)，并感谢 [RankFTW 提供 Townfall 的信息](https://github.com/SilyNoMeta/rtx-encore/issues/133)。

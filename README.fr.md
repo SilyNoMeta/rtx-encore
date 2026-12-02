@@ -34,11 +34,11 @@ Un menu intégré, avec RTX Encore Hub pour installer le mod et les runtimes né
 
 </div>
 
-## Dernière version 2.5.1
+## Dernière version 2.5.2
 
-**Corrige le crash au lancement de la 2.5.0 avec les add-ons ReShade (RenoDX) dans les jeux DirectX 12 qui utilisent DLSS, et prend en charge les pilotes NVIDIA 621.35 et 621.40.**
+**Ajoute la prise en charge du pilote NVIDIA 621.47 et corrige le rendu neuronal Vulkan avec ReShade 6.8 dans No Man’s Sky.**
 
-**[Télécharger la 2.5.1](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.1)** · [Notes de version](CHANGELOG.fr.md#251) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Télécharger la 2.5.2](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.2)** · [Notes de version](CHANGELOG.fr.md#252) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore est un mod indépendant et expérimental. Il n'est ni affilié à NVIDIA ni approuvé par NVIDIA.
