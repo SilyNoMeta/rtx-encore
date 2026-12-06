@@ -34,11 +34,11 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 </div>
 
-## 最新版本 2.5.2
+## 最新版本 2.5.3
 
-**新增 NVIDIA 621.47 驱动支持，并修复《无人深空》搭配 ReShade 6.8 时的 Vulkan 神经渲染问题。**
+**修复 Neural Rendering 在使用两个图形队列的 Vulkan 游戏（例如《无人深空》）中一直不可用的问题。**
 
-**[下载 2.5.2](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.2)** · [版本说明](CHANGELOG.zh-CN.md#252) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[下载 2.5.3](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.3)** · [版本说明](CHANGELOG.zh-CN.md#253) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore 是一个独立的实验性模组，与 NVIDIA 没有关联，也未获得 NVIDIA 的认可。

@@ -34,11 +34,11 @@ A built-in menu, with RTX Encore Hub to install the mod and its required runtime
 
 </div>
 
-## Latest release 2.5.2
+## Latest release 2.5.3
 
-**Adds support for NVIDIA driver 621.47 and fixes Vulkan Neural Rendering with ReShade 6.8 in No Man’s Sky.**
+**Fixes Neural Rendering staying unavailable in Vulkan games that use two graphics queues, such as No Man’s Sky.**
 
-**[Download 2.5.2](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.2)** · [Release notes](CHANGELOG.md#252) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Download 2.5.3](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.3)** · [Release notes](CHANGELOG.md#253) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore is an independent, experimental mod. It is not affiliated with or endorsed by NVIDIA.

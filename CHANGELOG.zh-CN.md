@@ -2,6 +2,12 @@
 
 *[English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)*
 
+## 2.5.3
+
+- **Vulkan 游戏中的 Neural Rendering。** 修复了 Neural Rendering 在使用两个图形队列的游戏（例如《无人深空》）中一直不可用的问题。感谢 [sweddd 提供报告和日志](https://github.com/SilyNoMeta/rtx-encore/issues/141)。
+
+此修复仍需游戏内测试。Once Human 等 DirectX 12 游戏中搭配 ReShade 的 Neural Rendering 仍在调查中。
+
 ## 2.5.2
 
 - **NVIDIA 621.47。** 在 RTX 20（DirectX 12）、RTX 30 和 RTX 40/50 上支持 Smooth Motion，并为实验性的 XeSS 和 XeFG Tensor 加速识别此驱动。

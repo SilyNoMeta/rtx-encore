@@ -2,6 +2,12 @@
 
 *[English](CHANGELOG.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.5.3
+
+- **Neural Rendering dans les jeux Vulkan.** Correction de Neural Rendering qui restait indisponible dans les jeux qui utilisent deux files graphiques, comme No Man’s Sky. Merci à [sweddd pour le signalement et les logs](https://github.com/SilyNoMeta/rtx-encore/issues/141).
+
+Ce correctif doit encore être essayé en jeu. Neural Rendering dans les jeux DirectX 12 comme Once Human avec ReShade est encore à l’étude.
+
 ## 2.5.2
 
 - **NVIDIA 621.47.** Ajoute la prise en charge de Smooth Motion sur RTX 20 (DirectX 12), RTX 30 et RTX 40/50, ainsi que la reconnaissance du pilote pour l’accélération Tensor expérimentale de XeSS et XeFG.
