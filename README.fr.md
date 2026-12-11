@@ -34,11 +34,11 @@ Un menu intégré, avec RTX Encore Hub pour installer le mod et les runtimes né
 
 </div>
 
-## Dernière version 2.5.3
+## Dernière version 2.6.0
 
-**Corrige Neural Rendering qui restait indisponible dans les jeux Vulkan qui utilisent deux files graphiques, comme No Man’s Sky.**
+**Encore 192 accélère Ray Reconstruction à titre expérimental sur GeForce RTX 30.** Cette version corrige aussi un problème de compatibilité entre Neural Rendering et ReShade sous DirectX 12.
 
-**[Télécharger la 2.5.3](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.3)** · [Notes de version](CHANGELOG.fr.md#253) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Télécharger la 2.6.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.6.0)** · [Notes de version](CHANGELOG.fr.md#260) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore est un mod indépendant et expérimental. Il n'est ni affilié à NVIDIA ni approuvé par NVIDIA.
@@ -55,6 +55,12 @@ Un menu intégré, avec RTX Encore Hub pour installer le mod et les runtimes né
 | **[2.1](CHANGELOG.fr.md#210)** | Cadence régulière du jeu pour un XeFG X3–X6 plus fluide, profondeur et mouvement du jeu pour la génération d’images ajoutée en DirectX 11 et Vulkan. |
 
 Des questions, des réglages à comparer ou des résultats à partager ? [Rejoindre le Discord](https://discord.gg/Zwmq4Xc2Br). Toutes les versions sont dans le [journal complet](CHANGELOG.fr.md).
+
+### Ray Reconstruction Encore 192
+
+Testé dans The Witcher 3 sur une RTX 3070 Ti Laptop GPU. Utiliser **DirectX 12**, un pilote NVIDIA **R580 ou plus récent**, **Ray Reconstruction**, le preset **F**, DLSS **Équilibré** et une sortie **2560 × 1440**. Le profil reconnaît la variante exacte du runtime DLSS Ray Reconstruction 310.9.16.0 utilisée par cette installation du jeu. D’autres variantes portant le même numéro peuvent revenir au mode standard.
+
+Dans la section **Ray Reconstruction** du menu Encore, choisissez **F (RR2)** dans **Preset du modèle RR**, activez **Encore 192 (expérimental)**, puis redémarrez le jeu. Pour revenir au mode standard, désactivez l’option et redémarrez. Vous pouvez aussi régler `rrEncore192` sur `true` ou `false` à côté de `dlssRrPreset` dans `rtx-encore.jsonc`. L’option est désactivée par défaut.
 
 ## 2.0.0 : DLSS, XeSS, Neural Rendering et génération d'images pour les jeux sans DLSS
 

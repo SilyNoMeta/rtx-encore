@@ -2,6 +2,11 @@
 
 *[English](CHANGELOG.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.6.0
+
+- **Ray Reconstruction Encore 192 expérimental sur GeForce RTX 30.** Accélère la passe complète de Ray Reconstruction dans la configuration vérifiée de The Witcher 3. À 2560 × 1440 en DLSS Équilibré, le temps GPU médian est passé de 11,26 ms à 8,71 ms. Le profil INT8 est intégré à Encore. Activez le profil à côté du preset RR dans le menu, puis redémarrez le jeu. [Activation et compatibilité](README.fr.md#ray-reconstruction-encore-192)
+- **Neural Rendering sous DirectX 12 avec ReShade.** Corrige le suivi de l’état graphique qui pouvait empêcher Neural Rendering de s’activer après DLSS Super Resolution dans des jeux comme Once Human. Merci à [sweddd pour le signalement et les logs](https://github.com/SilyNoMeta/rtx-encore/issues/141). Le correctif passe les tests CPU et doit encore être confirmé en jeu. Le volet Vulkan du signalement reste à l’étude.
+
 ## 2.5.3
 
 - **Neural Rendering dans les jeux Vulkan.** Correction de Neural Rendering qui restait indisponible dans les jeux qui utilisent deux files graphiques, comme No Man’s Sky. Merci à [sweddd pour le signalement et les logs](https://github.com/SilyNoMeta/rtx-encore/issues/141).

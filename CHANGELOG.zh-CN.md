@@ -2,6 +2,11 @@
 
 *[English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)*
 
+## 2.6.0
+
+- **GeForce RTX 30 的实验性 Encore 192 光线重建。** 在经过验证的《巫师 3》配置中加速完整的光线重建流程。在 2560 × 1440、DLSS 平衡模式下，GPU 耗时中位数从 11.26 毫秒降至 8.71 毫秒。Encore 已内置此 INT8 配置。在游戏菜单的 RR 预设旁开启此选项，重启游戏后生效。 [启用方法与兼容性](README.zh-CN.md#encore-192-光线重建)
+- **DirectX 12 下 Neural Rendering 与 ReShade 的兼容性。** 修复了图形状态跟踪问题，该问题可能导致《七日世界》等游戏在运行 DLSS 超分辨率后无法启用 Neural Rendering。感谢 [sweddd 提交报告和日志](https://github.com/SilyNoMeta/rtx-encore/issues/141)。修复已通过 CPU 测试，仍需在游戏内复测。该报告中的 Vulkan 问题仍在调查。
+
 ## 2.5.3
 
 - **Vulkan 游戏中的 Neural Rendering。** 修复了 Neural Rendering 在使用两个图形队列的游戏（例如《无人深空》）中一直不可用的问题。感谢 [sweddd 提供报告和日志](https://github.com/SilyNoMeta/rtx-encore/issues/141)。
