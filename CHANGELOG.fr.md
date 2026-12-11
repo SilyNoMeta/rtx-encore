@@ -4,6 +4,7 @@
 
 ## 2.7.0
 
+- **Ray Reconstruction Performance.** L’ancien Encore 192 est actif par défaut sur les configurations RTX 30 DirectX 12 compatibles avec le preset RR F. Les réglages existants sont migrés. Le Neural Rendering Pre-SR reste prioritaire lorsqu’il peut traiter l’image.
 - **Preset C (Lite) de DLSS-G.** Activez l’anti-déchirure et choisissez le réglage Affiné sur une configuration compatible, puis relancez le jeu. La recomposition de l’interface reste indisponible en Lite.
 - **Neural Rendering Pre-SR avec Ray Reconstruction.** Disponible dans les intégrations DirectX 12 qui fournissent la profondeur et la projection requises. Le chemin Ray Reconstruction actuel d’Ultra+ dans STALKER 2 reste incompatible avec le Pre-SR.
 - **The Witcher 3 avec ReShade.** Les trois modes Neural Rendering fonctionnent dans la configuration DirectX 12 testée. Image finale a été testé avec Ray Reconstruction et DLSS Frame Generation 2×.
@@ -11,7 +12,7 @@
 
 ## 2.6.0
 
-- **Ray Reconstruction Encore 192 expérimental sur GeForce RTX 30.** Accélère la passe complète de Ray Reconstruction dans la configuration vérifiée de The Witcher 3. À 2560 × 1440 en DLSS Équilibré, le temps GPU médian est passé de 11,26 ms à 8,71 ms. Le profil INT8 est intégré à Encore. Activez le profil à côté du preset RR dans le menu, puis redémarrez le jeu. [Activation et compatibilité](README.fr.md#ray-reconstruction-encore-192)
+- **Ray Reconstruction Encore 192 expérimental sur GeForce RTX 30.** Accélère la passe complète de Ray Reconstruction dans la configuration vérifiée de The Witcher 3. À 2560 × 1440 en DLSS Équilibré, le temps GPU médian est passé de 11,26 ms à 8,71 ms. Le profil INT8 est intégré à Encore. Activez le profil à côté du preset RR dans le menu, puis redémarrez le jeu. [Activation et compatibilité](README.fr.md#ray-reconstruction-performance)
 - **Neural Rendering sous DirectX 12 avec ReShade.** Corrige le suivi de l’état graphique qui pouvait empêcher Neural Rendering de s’activer après DLSS Super Resolution dans des jeux comme Once Human. Merci à [sweddd pour le signalement et les logs](https://github.com/SilyNoMeta/rtx-encore/issues/141). Le correctif passe les tests CPU et doit encore être confirmé en jeu. Le volet Vulkan du signalement reste à l’étude.
 
 ## 2.5.3

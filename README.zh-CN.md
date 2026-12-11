@@ -56,11 +56,11 @@ DLSS-G 预设 C 新增精细伪影保护。此版本还改善了 ReShade 下的 
 
 有问题、想对比设置或分享结果？[加入 Discord](https://discord.gg/Zwmq4Xc2Br)。所有版本见[完整更新日志](CHANGELOG.zh-CN.md)。
 
-### Encore 192 光线重建
+### Ray Reconstruction Performance
 
 已在使用 RTX 3070 Ti 笔记本电脑 GPU 的《巫师 3》中验证。需要 **DirectX 12**、NVIDIA **R580 或更新版驱动**、**光线重建**、预设 **F**、DLSS **平衡模式**及 **2560 × 1440** 输出分辨率。目前支持该游戏安装中经过验证的 DLSS 光线重建 310.9.16.0 运行库变体。同版本号的其他变体可能回退到标准光线重建。
 
-在 Encore 菜单的 **Ray Reconstruction** 区域中，将 **RR 模型预设** 设为 **F (RR2)**，开启 **Encore 192（实验性）**，然后重启游戏使设置生效。要恢复标准光线重建，请关闭此选项并重启。也可以在 `rtx-encore.jsonc` 中将 `dlssRrPreset` 旁的 `rrEncore192` 设为 `true` 或 `false`。此选项默认关闭。
+**Ray Reconstruction Performance（实验性）**默认开启。将 **RR 模型预设**设为 **F (RR2)**。更改 Performance 开关后请重启游戏。若要使用标准 Ray Reconstruction，可在菜单中关闭该选项，或将 `rtx-encore.jsonc` 中 `dlssRrPreset` 旁的 `rrPerformance` 设为 `false`。RTX Encore 会迁移此前的 `rrEncore192` 值。
 
 ## 2.0.0：为没有 DLSS 的游戏带来 DLSS、XeSS、Neural Rendering 和帧生成
 

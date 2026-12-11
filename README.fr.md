@@ -56,11 +56,11 @@ Le preset C de DLSS-G gagne une protection affinée contre les artefacts. La mis
 
 Des questions, des réglages à comparer ou des résultats à partager ? [Rejoindre le Discord](https://discord.gg/Zwmq4Xc2Br). Toutes les versions sont dans le [journal complet](CHANGELOG.fr.md).
 
-### Ray Reconstruction Encore 192
+### Ray Reconstruction Performance
 
 Testé dans The Witcher 3 sur une RTX 3070 Ti Laptop GPU. Utiliser **DirectX 12**, un pilote NVIDIA **R580 ou plus récent**, **Ray Reconstruction**, le preset **F**, DLSS **Équilibré** et une sortie **2560 × 1440**. Le profil reconnaît la variante exacte du runtime DLSS Ray Reconstruction 310.9.16.0 utilisée par cette installation du jeu. D’autres variantes portant le même numéro peuvent revenir au mode standard.
 
-Dans la section **Ray Reconstruction** du menu Encore, choisissez **F (RR2)** dans **Preset du modèle RR**, activez **Encore 192 (expérimental)**, puis redémarrez le jeu. Pour revenir au mode standard, désactivez l’option et redémarrez. Vous pouvez aussi régler `rrEncore192` sur `true` ou `false` à côté de `dlssRrPreset` dans `rtx-encore.jsonc`. L’option est désactivée par défaut.
+**Ray Reconstruction Performance (expérimental)** est activé par défaut. Choisissez **F (RR2)** dans **Preset du modèle RR** et redémarrez si vous modifiez l’option. Pour utiliser le Ray Reconstruction standard, désactivez l’option dans le jeu ou réglez `rrPerformance` sur `false` à côté de `dlssRrPreset` dans `rtx-encore.jsonc`. RTX Encore migre la valeur précédente de `rrEncore192`.
 
 ## 2.0.0 : DLSS, XeSS, Neural Rendering et génération d'images pour les jeux sans DLSS
 

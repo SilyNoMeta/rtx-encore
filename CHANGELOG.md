@@ -4,6 +4,7 @@
 
 ## 2.7.0
 
+- **Ray Reconstruction Performance.** Formerly Encore 192. On by default on qualified RTX 30 DirectX 12 setups using RR preset F. Existing settings are migrated. Pre-SR Neural Rendering takes priority when it can process the frame.
 - **DLSS-G preset C (Lite).** Enable Anti-tearing and choose Refined on supported setups, then restart the game. UI recomposition remains unavailable in Lite.
 - **Pre-SR Neural Rendering with Ray Reconstruction.** Available on compatible DirectX 12 integrations that supply the required depth and projection data. The current Ultra+ Ray Reconstruction route in STALKER 2 remains incompatible with Pre-SR.
 - **The Witcher 3 with ReShade.** Pre-SR, Post-SR and Final image Neural Rendering work in the tested DirectX 12 setup. Final image was tested with Ray Reconstruction and DLSS Frame Generation at 2×.
@@ -11,7 +12,7 @@
 
 ## 2.6.0
 
-- **Experimental Encore 192 Ray Reconstruction on GeForce RTX 30.** Makes the full Ray Reconstruction pass faster in a verified The Witcher 3 setup. The median GPU time went from 11.26 ms to 8.71 ms at 2560 × 1440 with DLSS Balanced. The INT8 profile is built into Encore. Enable the profile beside the RR preset in the in-game menu and restart to apply. [Setup and compatibility](README.md#encore-192-ray-reconstruction)
+- **Experimental Encore 192 Ray Reconstruction on GeForce RTX 30.** Makes the full Ray Reconstruction pass faster in a verified The Witcher 3 setup. The median GPU time went from 11.26 ms to 8.71 ms at 2560 × 1440 with DLSS Balanced. The INT8 profile is built into Encore. Enable the profile beside the RR preset in the in-game menu and restart to apply. [Setup and compatibility](README.md#ray-reconstruction-performance)
 - **DirectX 12 Neural Rendering with ReShade.** Addresses the bindings-tracking issue that could leave Neural Rendering unavailable after DLSS Super Resolution in games such as Once Human. Thanks to [sweddd for the report and logs](https://github.com/SilyNoMeta/rtx-encore/issues/141). This fix passed CPU tests and still needs an in-game retest. The Vulkan part of the report remains under investigation.
 
 ## 2.5.3
