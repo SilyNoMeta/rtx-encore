@@ -60,8 +60,8 @@ Vulkan Neural Rendering 接受 RTX 20、RTX 30、RTX 40 和 RTX 50。使用官�
 - **310.9.0 和 310.9.1** 保留现有画质支持和 Fast frame generation。RTX 20 用户应使用通过资格检查的
   310.9.0、310.9.1 或 310.9.16 文件。
 - **310.9.16** 是 NVIDIA 应用测试版下载的文件，也是 Streamline SDK 2.14.16 附带的文件（两者均被接受，功能相同），也是唯一提供帧生成预设 C 的版本。**A/B 使用 Normal；选择 C 后重启游戏即可自动启用 Lite。**
-  Fast frame generation 对每个预设都保持独立。Normal 支持防撕裂策略。Lite 保留 NVIDIA
-  原生图像策略：Anti-tearing 和 Protection tuning 无效，界面重组不可用，Fast frame generation 仅使用适合 Lite 的优化。
+  Fast frame generation 对每个预设都保持独立。Normal 支持两种防撕裂调节。Lite 在 DirectX 12 和 Vulkan 下
+  支持符合条件的 GeForce RTX 20、30、40 和 50 系列 GPU 使用“精细”保护。Lite 不支持界面重组，快速帧生成仅使用适合 Lite 的优化。
   这些新增功能已通过本地检查，尚待游戏内验证；尚未测得 Lite 的性能增益。
 - 游戏的其他 DLSS 文件（超分辨率、光线重建等）可以使用任意版本。
 

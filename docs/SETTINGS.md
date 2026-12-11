@@ -129,8 +129,8 @@ independent and can remain enabled with every preset. Restart after changing the
 `dlssFgLite` is a **JSON-only diagnostic override**, absent from the menu controls. Leave it at `"game"` to follow
 the selected preset or the game/driver. Only for diagnostics with the individually qualified 310.9.16.0 file,
 `"off"` forces Normal and `"on"` forces Lite, taking priority over the preset. Changing it requires a restart;
-other binaries refuse this override. Lite keeps NVIDIA's native image
-policy: **Anti-tearing / anti-ghosting** and **Protection tuning** have no effect in that mode, and UI recomposition is unavailable. Fast frame generation
+other binaries refuse this override. On qualified devices, Lite applies protection when
+**Anti-tearing / anti-ghosting** is enabled and **Protection tuning** is **Refined**. UI recomposition is unavailable in Lite. Fast frame generation
 uses the optimizations applicable to the active composition mode. The 310.9.16 additions await in-game validation;
 no performance gain is established for Lite.
 

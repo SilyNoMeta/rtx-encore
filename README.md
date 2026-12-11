@@ -34,11 +34,11 @@ A built-in menu, with RTX Encore Hub to install the mod and its required runtime
 
 </div>
 
-## Latest release 2.6.0
+## Latest release 2.7.0
 
-**Encore 192 adds experimental Ray Reconstruction acceleration for GeForce RTX 30.** This release also fixes a DirectX 12 Neural Rendering issue with ReShade.
+DLSS-G preset C gains refined anti-artifact protection. The update also improves Neural Rendering with ReShade and fixes XeFG in Miles Morales.
 
-**[Download 2.6.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.6.0)** · [Release notes](CHANGELOG.md#260) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Download 2.7.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.7.0)** · [Release notes](CHANGELOG.md#270) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore is an independent, experimental mod. It is not affiliated with or endorsed by NVIDIA.

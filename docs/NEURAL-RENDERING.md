@@ -34,10 +34,16 @@ Options that use more VRAM are off by default.
 DLSS Super Resolution. It uses render size and supports one to four passes, with
 an independent model profile and appearance for each pass. The processing ribbon
 shows the requested order; check the effective mode before comparing results.
-Pre-SR requires ordinary DLSS SR with uniform input. RR, DLAA, foveation,
-padding-aware sizing and jittered motion inputs are unavailable in this mode.
-Unsupported inputs keep the original SR image. These paths still require GPU
-and in-game qualification; the new controls do not establish compatibility.
+Pre-SR normally uses DLSS SR with uniform input. DLAA, foveation and
+padding-aware sizing are unavailable in this mode.
+
+Select **Pre-SR** while the game is using Ray Reconstruction to try the
+combination. It requires the standard Direct3D 12 route, supported render
+dimensions and depth, and unjittered motion vectors. Linear depth also requires
+a compatible camera projection. Direct3D 11, Vulkan, alternate evaluation
+routes and the RR INT8 mode keep the game's original RR input. Unsupported inputs
+and failed NR preparation also fall back to the original input. The combination
+still awaits in-game GPU and image-quality validation.
 
 Open **Image and performance lab** in the NR menu. Keep a reproducible scene
 and camera, measure Post-SR, Pre-SR or Final image separately, and choose which two
@@ -94,7 +100,7 @@ If a compatible game image is unavailable, the original image and requested mode
   yourself and put it beside the mod's file, normally in the folder of the game's executable. Any other version is
   refused. [RTX Encore Hub](https://github.com/SilyNoMeta/rtx-encore-hub) downloads this file, checks it and puts it there for you.
 - A game with **DLSS Super Resolution or DLAA turned on** for Post-SR. NR is applied to its result.
-  With **Ray Reconstruction**, NR is applied to RR's result, after its denoising: never to the raw ray-traced image.
+  With **Ray Reconstruction**, **Post-SR** applies NR to the result after denoising.
   The game must provide the depth input NR needs; otherwise the image stays as DLSS made it and the menu says so.
   **Games that ship no DLSS** are the exception since 2.0.0: there, the **Neural Rendering** switch runs NR on the
   image the game displays, with motion estimated by RTX Encore and the game's depth buffer when it has one, in

@@ -75,8 +75,9 @@ activées par défaut et sont lues au démarrage du jeu.
 
 Choisissez **FG model preset**, puis relancez le jeu : **A/B utilisent Normal ; C (Lite) active automatiquement
 Lite** avec le fichier DLSS-G 310.9.16.0 qualifié. Aucun second mode n'est à sélectionner. **Fast frame generation
-reste indépendant** et peut rester activé avec chaque preset. Lite conserve la politique d'image native de NVIDIA :
-Anti-tearing et Protection tuning n'y ont aucun effet, et la recomposition de l'interface est indisponible.
+reste indépendant** et peut rester activé avec chaque preset. Sur les GPU qualifiés, activez l’anti-déchirement et
+sélectionnez le réglage Affiné pour utiliser la protection Lite. Lite utilise le traitement NVIDIA avec Classique ou
+lorsque l’anti-déchirement est désactivé. La recomposition de l’interface est indisponible en Lite.
 Un forçage réservé au diagnostic reste accessible uniquement dans le JSON ; laissez sa valeur par défaut.
 Voir les [réglages](SETTINGS.fr.md#dlsspresets).
 

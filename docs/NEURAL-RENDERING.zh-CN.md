@@ -32,9 +32,14 @@ Vulkan 还实验性地接受 RTX 50。使用官方构建在真实 RTX 20、RTX 4
 
 默认仍为**Post-SR**。**Pre-SR**在DLSS Super Resolution之前处理渲染输入，
 使用渲染分辨率，支持一至四遍处理，每遍可独立设置模型和外观。
-流程条表示请求的顺序；比较前请检查实际模式。Pre-SR要求普通DLSS SR和均匀输入，
-不支持RR、DLAA、注视点处理、避免填充的尺寸或抖动运动输入。
-不兼容时保留原始SR图像。这些路径仍需要实际GPU与游戏验证。
+流程条表示请求的顺序；比较前请检查实际模式。Pre-SR 通常使用普通 DLSS SR 和均匀输入，
+此模式不支持 DLAA、注视点处理或避免 NR 填充。
+
+游戏启用光线重建（Ray Reconstruction）时，选择 **Pre-SR** 即可试用此组合。
+它要求标准 Direct3D 12 路径、受支持的渲染尺寸和深度，以及未经抖动的运动矢量。
+使用线性深度时，还需要兼容的相机投影。Direct3D 11、Vulkan、其他求值路径和
+RR INT8 模式会保留游戏原有的光线重建输入。输入不兼容或 NR 准备失败时同样会回退。
+此组合仍待实际游戏中的 GPU 和画质验证。
 
 在**图像与性能实验室**中，保持可重复的场景和镜头，分别测量 Post-SR、Pre-SR 或
 最终画面，然后选择其中两种模式进行比较。每组排除 60 帧预热，收集 240 帧已完成的
@@ -82,7 +87,7 @@ NR 和模型的 GPU 时间。最终画面模式下，NR GPU 计时在运动和�
 - NVIDIA 的 NR 文件 **`nvngx_dlssnr.dll` 310.8.0 或 310.9.16**。RTX Encore 不包含它：需要自行提供，并放在模组文件旁边，
   通常是游戏可执行文件所在的目录。其他版本均不接受。[RTX Encore Hub](https://github.com/SilyNoMeta/rtx-encore-hub) 会替你下载、校验并放置这个文件。
 - 游戏已开启 **DLSS 超分辨率或 DLAA**。NR 应用于其输出。
-  使用 **Ray Reconstruction** 时，NR 应用于 RR 降噪之后的输出，而不会作用于未降噪的光线追踪原始画面。
+  使用**光线重建（Ray Reconstruction）**时，**Post-SR** 会在降噪后对结果应用 NR。
   游戏必须提供 NR 所需的深度输入；否则画面保持 DLSS 原样，菜单会说明原因。
   自 2.0.0 起，**没有 DLSS 的游戏**是例外：在那里，**Neural Rendering** 开关对游戏显示的画面运行 NR，使用 RTX Encore 估计的运动和游戏的
   深度缓冲（若有），支持 DirectX 11、DirectX 12 和 Vulkan。参见[没有 DLSS 的游戏](GAMES-WITHOUT-DLSS.zh-CN.md#neural-rendering)。

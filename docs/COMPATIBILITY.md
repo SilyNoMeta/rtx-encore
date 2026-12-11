@@ -63,8 +63,9 @@ Frame generation works with these versions of the game's `nvngx_dlssg.dll`:
 - **310.9.16** is the file the NVIDIA app beta downloads, and the one the Streamline SDK 2.14.16 ships (both are
   accepted, with the same features); it is the only version with frame generation preset C.
   **A/B use Normal; selecting C automatically enables Lite after restarting the game.** Fast frame generation
-  stays independent for every preset. Normal supports the anti-tearing policies. Lite keeps NVIDIA's native image policy:
-  Anti-tearing and Protection tuning have no effect, UI recomposition is unavailable, and Fast frame generation uses only optimizations relevant
+  stays independent for every preset. Normal supports both protection tunings. Lite supports Refined protection on
+  qualified GeForce RTX 20, 30, 40 and 50 series GPUs in DirectX 12 and Vulkan. UI recomposition is unavailable in Lite,
+  and Fast frame generation uses only optimizations relevant
   to Lite. These additions were checked locally and are not yet confirmed in game; no Lite performance gain is measured.
 - The other DLSS files of the game (Super Resolution, Ray Reconstruction, ...) can have any version.
 

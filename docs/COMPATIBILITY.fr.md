@@ -64,8 +64,9 @@ La génération d'images fonctionne avec ces versions du fichier `nvngx_dlssg.dl
 - **310.9.16** est le fichier que télécharge la bêta de l'application NVIDIA, et celui que livre le SDK
   Streamline 2.14.16 (les deux sont acceptés, avec les mêmes fonctions) ; c'est la seule version qui propose le
   preset C de génération d'images. **A/B utilisent Normal ; choisir C active automatiquement Lite après redémarrage.**
-  Fast frame generation reste indépendant pour chaque preset. Normal prend en charge les politiques anti-tearing.
-  Lite conserve la politique d'image native de NVIDIA : Anti-tearing et Protection tuning sont sans effet, la recomposition de l'interface est indisponible,
+  Fast frame generation reste indépendant pour chaque preset. Le mode normal prend en charge les deux réglages de protection.
+  Lite prend en charge la protection Affinée sur les GPU GeForce RTX séries 20, 30, 40 et 50 qualifiés sous DirectX 12 et Vulkan.
+  La recomposition de l’interface est indisponible en Lite,
   et Fast frame generation utilise seulement les optimisations pertinentes pour Lite. Ces ajouts sont vérifiés
   localement, pas encore en jeu ; aucun gain de performance n'est mesuré pour Lite.
 - Les autres fichiers DLSS du jeu (Super Resolution, Ray Reconstruction, ...) peuvent avoir n'importe quelle

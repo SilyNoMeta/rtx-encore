@@ -70,7 +70,8 @@ RTX Encore 1.2.0 可选择重建和帧生成引擎。保留 **Game** 可继续�
 
 选择 **FG model preset** 后重启游戏：**A/B 使用 Normal；C (Lite) 自动启用 Lite**，需要通过资格检查的
 DLSS-G 310.9.16.0。无需再选择第二个模式。**Fast frame generation 保持独立**，可与每个预设一起开启。
-Lite 保留 NVIDIA 的原生图像策略，因此 Anti-tearing 和 Protection tuning 在此模式下无效，界面重组也不可用。
+在符合条件的 GPU 上，开启防撕裂并选择“精细”即可使用 Lite 保护。选择“经典”或关闭防撕裂时，
+Lite 使用 NVIDIA 原生图像处理。Lite 不支持界面重组。
 仅供诊断的覆盖选项保留在 JSON 中，请保持默认值。见[设置](SETTINGS.zh-CN.md#dlsspresets)。
 
 预设 C 需要 DLSS-G 310.9.16。如果游戏自带的版本较旧，可以用 RTX Encore Hub 更新其 DLL，或者在 **System**

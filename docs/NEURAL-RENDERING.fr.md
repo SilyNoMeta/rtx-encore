@@ -34,9 +34,17 @@ Les options qui consomment davantage de VRAM sont désactivées par défaut.
 **Post-SR** reste le défaut. **Pre-SR** applique NR à l’entrée avant DLSS Super
 Resolution, à la taille de rendu, en une à quatre passes avec profil de modèle
 et apparence indépendants. Le ruban indique l’ordre demandé ; vérifier le mode
-effectif. Pre-SR exige DLSS SR et une entrée uniforme : RR, DLAA, fovéation,
-taille évitant le padding et mouvements jitterés sont indisponibles. Une entrée
-incompatible conserve le SR original. La qualification GPU et en jeu reste à faire.
+effectif. Pre-SR utilise normalement DLSS SR avec une entrée uniforme. Le DLAA,
+la fovéation et l’option **Éviter le padding NR** sont indisponibles dans ce mode.
+
+Pour essayer cette combinaison, sélectionnez **Pre-SR** lorsque le jeu utilise
+Ray Reconstruction. Elle exige le chemin standard Direct3D 12, des
+dimensions de rendu et une profondeur compatibles, ainsi que des vecteurs de
+mouvement sans jitter. La profondeur linéaire exige aussi une projection de
+caméra compatible. Direct3D 11, Vulkan, les autres chemins d’évaluation et le
+mode RR INT8 conservent l’entrée RR du jeu. Une entrée incompatible ou un échec
+de préparation de NR entraîne le même repli. La validation sur GPU et celle de
+la qualité d’image en jeu restent à faire.
 
 Dans **Atelier image et performances**, gardez une scène et une caméra
 reproductibles. Mesurez séparément Post-SR, Pre-SR ou Image finale, puis choisissez
@@ -96,8 +104,8 @@ En l’absence d’image compatible, l’image d’origine et le mode demandé s
   fournissez-le vous-même et placez-le à côté du fichier du mod, normalement dans le dossier de l'exécutable du jeu.
   Toute autre version est refusée. [RTX Encore Hub](https://github.com/SilyNoMeta/rtx-encore-hub) télécharge ce fichier, le vérifie et le place là pour vous.
 - Un jeu avec **DLSS Super Resolution ou DLAA activé**. NR s'applique à son résultat.
-  Avec **Ray Reconstruction**, NR s'applique au résultat de RR, après son débruitage : jamais à l'image brute du
-  ray tracing. Le jeu doit fournir l'entrée de profondeur dont NR a besoin ; sinon l'image reste telle que DLSS l'a
+  Avec **Ray Reconstruction**, **Post-SR** applique NR au résultat après le débruitage.
+  Le jeu doit fournir l'entrée de profondeur dont NR a besoin ; sinon l'image reste telle que DLSS l'a
   produite et le menu l'indique.
   **Les jeux sans DLSS** sont l'exception depuis la 2.0.0 : là, l'interrupteur **Neural Rendering** lance le NR sur
   l'image que le jeu affiche, avec le mouvement estimé par RTX Encore et le depth buffer du jeu quand il en a un, en

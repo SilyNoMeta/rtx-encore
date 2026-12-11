@@ -132,8 +132,9 @@ indépendant et peut rester activé avec chaque preset. Relancez le jeu après u
 `dlssFgLite` est un **forçage réservé au diagnostic, uniquement dans le JSON**, absent des réglages du menu.
 Laissez `"game"` pour suivre le preset choisi ou le jeu/pilote. Uniquement pour le diagnostic avec le fichier
 310.9.16.0 qualifié individuellement, `"off"` force Normal et `"on"` force Lite, en priorité sur le preset.
-Il faut relancer le jeu ; les autres binaires refusent ce forçage. Lite conserve la politique
-d'image native de NVIDIA : **Anti-tearing / anti-ghosting** et **Protection tuning** n'ont aucun effet dans ce mode, et la recomposition de l'interface est indisponible.
+Il faut relancer le jeu. Les autres binaires refusent ce forçage. Sur les GPU qualifiés, Lite applique la protection
+si **Anti-tearing / anti-ghosting** est activé et que **Protection tuning** est réglé sur **Refined**.
+La recomposition de l’interface est indisponible en Lite.
 Fast frame generation utilise les optimisations adaptées au mode actif. Les ajouts pour 310.9.16 restent à valider
 en jeu ; aucun gain de performance n'est établi pour Lite.
 

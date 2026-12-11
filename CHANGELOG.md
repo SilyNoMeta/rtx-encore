@@ -2,6 +2,13 @@
 
 *[Français](CHANGELOG.fr.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.7.0
+
+- **DLSS-G preset C (Lite).** Enable Anti-tearing and choose Refined on supported setups, then restart the game. UI recomposition remains unavailable in Lite.
+- **Pre-SR Neural Rendering with Ray Reconstruction.** Available on compatible DirectX 12 integrations that supply the required depth and projection data. The current Ultra+ Ray Reconstruction route in STALKER 2 remains incompatible with Pre-SR.
+- **The Witcher 3 with ReShade.** Pre-SR, Post-SR and Final image Neural Rendering work in the tested DirectX 12 setup. Final image was tested with Ray Reconstruction and DLSS Frame Generation at 2×.
+- **XeFG in Spider-Man: Miles Morales.** Fixes XeFG passing through source frames in the reported DirectX 12 setup. Thanks to [AhamedM07 for the report](https://github.com/SilyNoMeta/rtx-encore/issues/147).
+
 ## 2.6.0
 
 - **Experimental Encore 192 Ray Reconstruction on GeForce RTX 30.** Makes the full Ray Reconstruction pass faster in a verified The Witcher 3 setup. The median GPU time went from 11.26 ms to 8.71 ms at 2560 × 1440 with DLSS Balanced. The INT8 profile is built into Encore. Enable the profile beside the RR preset in the in-game menu and restart to apply. [Setup and compatibility](README.md#encore-192-ray-reconstruction)

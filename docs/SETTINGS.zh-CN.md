@@ -122,8 +122,9 @@ FG 预设选择支持以下经过逐一验证的 NVIDIA **DLSS-G 正式版二进
 
 `dlssFgLite` 是**仅供诊断的 JSON 覆盖选项**，不在菜单设置中显示。保持 `"game"` 可跟随所选预设或游戏/驱动。
 仅在使用经过单独资格检查的 310.9.16.0 文件进行诊断时，`"off"` 强制 Normal，`"on"` 强制 Lite，并优先于预设。
-修改后需要重启游戏；其他二进制文件会拒绝此覆盖。Lite 保留 NVIDIA 的原生图像策略，
-因此 **Anti-tearing / anti-ghosting** 和 **Protection tuning** 在此模式下不生效，界面重组也不可用。Fast frame generation 仅使用适合当前合成模式的优化。
+修改后需要重启游戏，其他二进制文件会拒绝此覆盖。在符合条件的 GPU 上，启用 **Anti-tearing / anti-ghosting**
+并将 **Protection tuning** 设为 **Refined** 即可使用 Lite 保护。Lite 不支持界面重组。
+Fast frame generation 仅使用适合当前合成模式的优化。
 310.9.16 新增功能尚待游戏内验证；尚无 Lite 性能增益的实测结论。
 
 此列表仅适用于预设覆盖；帧生成本身的兼容范围更广。

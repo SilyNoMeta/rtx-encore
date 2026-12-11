@@ -34,11 +34,11 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 </div>
 
-## 最新版本 2.6.0
+## 最新版本 2.7.0
 
-**Encore 192 为 GeForce RTX 30 提供实验性的光线重建加速。** 本版本还修复了 DirectX 12 下 Neural Rendering 与 ReShade 的兼容性问题。
+DLSS-G 预设 C 新增精细伪影保护。此版本还改善了 ReShade 下的 Neural Rendering，并修复了《迈尔斯·莫拉莱斯》的 XeFG。
 
-**[下载 2.6.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.6.0)** · [版本说明](CHANGELOG.zh-CN.md#260) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[下载 2.7.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.7.0)** · [版本说明](CHANGELOG.zh-CN.md#270) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore 是一个独立的实验性模组，与 NVIDIA 没有关联，也未获得 NVIDIA 的认可。

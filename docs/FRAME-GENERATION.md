@@ -75,8 +75,9 @@ default and are read when the game starts.
 
 Choose **FG model preset** and restart: **A/B use Normal; C (Lite) automatically enables Lite** with qualified
 DLSS-G 310.9.16.0. There is no second mode setting to select. **Fast frame generation stays independent** and can
-remain enabled with every preset. Lite keeps NVIDIA's native image policy, so Anti-tearing and Protection tuning
-have no effect there, and UI recomposition is unavailable. A JSON-only override is reserved for diagnostics;
+remain enabled with every preset. On qualified devices, enable Anti-tearing and select Refined to use Lite protection.
+Lite uses the native image policy with Classic or when Anti-tearing is off. UI recomposition is unavailable in Lite.
+A JSON-only override is reserved for diagnostics;
 leave it at its default. See [settings](SETTINGS.md#dlsspresets).
 
 Preset C needs DLSS-G 310.9.16. If the game ships an older one, either update its DLLs with RTX Encore Hub, or turn
