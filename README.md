@@ -34,11 +34,11 @@ A built-in menu, with RTX Encore Hub to install the mod and its required runtime
 
 </div>
 
-## Latest release 2.6.0
+## Latest release 2.5.3
 
-**Encore 192 adds experimental Ray Reconstruction acceleration for GeForce RTX 30.** This release also fixes a DirectX 12 Neural Rendering issue with ReShade.
+**Fixes Neural Rendering staying unavailable in Vulkan games that use two graphics queues, such as No Man’s Sky.**
 
-**[Download 2.6.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.6.0)** · [Release notes](CHANGELOG.md#260) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Download 2.5.3](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.3)** · [Release notes](CHANGELOG.md#253) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore is an independent, experimental mod. It is not affiliated with or endorsed by NVIDIA.
@@ -55,12 +55,6 @@ A built-in menu, with RTX Encore Hub to install the mod and its required runtime
 | **[2.1](CHANGELOG.md#210)** | Steady game pacing for smoother XeFG X3–X6, game depth and motion for added frame generation in DirectX 11 and Vulkan. |
 
 Questions, settings to compare or results to share? [Join the Discord](https://discord.gg/Zwmq4Xc2Br). Every version is in the [full changelog](CHANGELOG.md).
-
-### Encore 192 Ray Reconstruction
-
-Tested in The Witcher 3 on an RTX 3070 Ti Laptop GPU. Use **DirectX 12**, NVIDIA driver **R580 or newer**, **Ray Reconstruction**, preset **F**, DLSS **Balanced** and **2560 × 1440** output. The current profile recognizes the exact DLSS Ray Reconstruction 310.9.16.0 runtime from that game installation. Other builds with the same version number may fall back to standard Ray Reconstruction.
-
-To try it, set `dlssRrPreset` to `"f"` in Encore’s settings and launch the game from a PowerShell session after setting `$env:ENCORE_RR_192 = '1'`. The game must inherit that environment variable. Close the game and run `Remove-Item Env:ENCORE_RR_192` in that session to return to standard Ray Reconstruction on the next launch. Encore includes everything needed for this option. This option is experimental and off by default.
 
 ## 2.0.0: DLSS, XeSS, Neural Rendering and frame generation for games without DLSS
 
