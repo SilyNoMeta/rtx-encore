@@ -9,6 +9,7 @@
 - **Pre-SR Neural Rendering 与 Ray Reconstruction。** 适用于能够提供所需深度及投影数据的 DirectX 12 游戏集成。当前 STALKER 2 的 Ultra+ Ray Reconstruction 路径仍不兼容 Pre-SR。
 - **《巫师 3》与 ReShade。** 三种 Neural Rendering 模式均在测试所用的 DirectX 12 配置中工作。最终画面模式已与 Ray Reconstruction 和 DLSS 帧生成 2× 同时验证。
 - **《蜘蛛侠：迈尔斯·莫拉莱斯》的 XeFG。** 修复了反馈所用 DirectX 12 配置下仅输出源帧的问题。感谢 [AhamedM07 的反馈](https://github.com/SilyNoMeta/rtx-encore/issues/147)。
+- **Streamline 日志。** 重复的显存预算及 Vulkan 队列清空消息按类型限制为每分钟最多记录一次。
 
 ## 2.6.0
 

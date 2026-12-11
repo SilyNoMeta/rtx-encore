@@ -9,6 +9,7 @@
 - **Pre-SR Neural Rendering with Ray Reconstruction.** Available on compatible DirectX 12 integrations that supply the required depth and projection data. The current Ultra+ Ray Reconstruction route in STALKER 2 remains incompatible with Pre-SR.
 - **The Witcher 3 with ReShade.** Pre-SR, Post-SR and Final image Neural Rendering work in the tested DirectX 12 setup. Final image was tested with Ray Reconstruction and DLSS Frame Generation at 2×.
 - **XeFG in Spider-Man: Miles Morales.** Fixes XeFG passing through source frames in the reported DirectX 12 setup. Thanks to [AhamedM07 for the report](https://github.com/SilyNoMeta/rtx-encore/issues/147).
+- **Streamline logs.** Repeated VRAM budget and Vulkan queue-flush messages are written at most once per minute per message type.
 
 ## 2.6.0
 
