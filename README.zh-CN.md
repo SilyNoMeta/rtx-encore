@@ -60,6 +60,8 @@ DLSS-G 预设 C 新增精细伪影保护。此版本还改善了 ReShade 下的 
 
 已在使用 RTX 3070 Ti 笔记本电脑 GPU 的《巫师 3》中验证。需要 **DirectX 12**、NVIDIA **R580 或更新版驱动**、**光线重建**、预设 **F**、DLSS **平衡模式**及 **2560 × 1440** 输出分辨率。目前支持该游戏安装中经过验证的 DLSS 光线重建 310.9.16.0 运行库变体。同版本号的其他变体可能回退到标准光线重建。
 
+Vulkan 路径已在 RTX 3070 Ti 笔记本电脑 GPU 上的**《毁灭战士：黑暗时代》**中验证，使用预设 F 和已验证的 DLSS 光线重建运行库。游戏内在 1280 × 720 和 1600 × 900 之间切换时，优化始终有效。本次 Vulkan 测试验证了优化是否启用，尚未测量性能增益。
+
 **Ray Reconstruction Performance（实验性）**默认开启。将 **RR 模型预设**设为 **F (RR2)**。更改 Performance 开关后请重启游戏。若要使用标准 Ray Reconstruction，可在菜单中关闭该选项，或将 `rtx-encore.jsonc` 中 `dlssRrPreset` 旁的 `rrPerformance` 设为 `false`。RTX Encore 会迁移此前的 `rrEncore192` 值。
 
 ## 2.0.0：为没有 DLSS 的游戏带来 DLSS、XeSS、Neural Rendering 和帧生成

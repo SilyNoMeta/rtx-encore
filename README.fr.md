@@ -60,6 +60,8 @@ Des questions, des réglages à comparer ou des résultats à partager ? [Rejoin
 
 Testé dans The Witcher 3 sur une RTX 3070 Ti Laptop GPU. Utiliser **DirectX 12**, un pilote NVIDIA **R580 ou plus récent**, **Ray Reconstruction**, le preset **F**, DLSS **Équilibré** et une sortie **2560 × 1440**. Le profil reconnaît la variante exacte du runtime DLSS Ray Reconstruction 310.9.16.0 utilisée par cette installation du jeu. D’autres variantes portant le même numéro peuvent revenir au mode standard.
 
+Sous Vulkan, testé dans **DOOM: The Dark Ages** sur une RTX 3070 Ti Laptop GPU avec le preset F et le runtime DLSS Ray Reconstruction compatible. L’optimisation est restée active à 1280 × 720 et 1600 × 900, y compris lors de changements en jeu. Le test Vulkan vérifiait l’activation. Les gains de performances restent à mesurer.
+
 **Ray Reconstruction Performance (expérimental)** est activé par défaut. Choisissez **F (RR2)** dans **Preset du modèle RR** et redémarrez si vous modifiez l’option. Pour utiliser le Ray Reconstruction standard, désactivez l’option dans le jeu ou réglez `rrPerformance` sur `false` à côté de `dlssRrPreset` dans `rtx-encore.jsonc`. RTX Encore migre la valeur précédente de `rrEncore192`.
 
 ## 2.0.0 : DLSS, XeSS, Neural Rendering et génération d'images pour les jeux sans DLSS

@@ -4,7 +4,7 @@
 
 ## 2.7.0
 
-- **Ray Reconstruction Performance。** 原 Encore 192。在采用 RR 预设 F 的兼容 RTX 30 DirectX 12 配置上默认开启。现有设置会自动迁移。Pre-SR Neural Rendering 能处理当前帧时优先使用。
+- **Ray Reconstruction Performance。** 原 Encore 192。在 RTX 30 上使用 RR 预设 F 和已验证的运行库时默认开启。支持 DirectX 12（《巫师 3》）和 Vulkan（《毁灭战士：黑暗时代》）。在《毁灭战士：黑暗时代》中，从 1280 × 720 切换到 1600 × 900 再切回时，优化始终有效。现有设置会自动迁移。Pre-SR Neural Rendering 能处理当前帧时优先使用。
 - **DLSS-G 预设 C（Lite）。** 在兼容配置上启用防撕裂，并选择精细调校后重启游戏。Lite 模式仍不支持界面重新合成。
 - **Pre-SR Neural Rendering 与 Ray Reconstruction。** 适用于能够提供所需深度及投影数据的 DirectX 12 游戏集成。当前 STALKER 2 的 Ultra+ Ray Reconstruction 路径仍不兼容 Pre-SR。
 - **《巫师 3》与 ReShade。** 三种 Neural Rendering 模式均在测试所用的 DirectX 12 配置中工作。最终画面模式已与 Ray Reconstruction 和 DLSS 帧生成 2× 同时验证。

@@ -4,7 +4,7 @@
 
 ## 2.7.0
 
-- **Ray Reconstruction Performance.** Formerly Encore 192. On by default on qualified RTX 30 DirectX 12 setups using RR preset F. Existing settings are migrated. Pre-SR Neural Rendering takes priority when it can process the frame.
+- **Ray Reconstruction Performance.** Formerly Encore 192. On by default with RR preset F and a qualified RTX 30 runtime. Supports DirectX 12 (The Witcher 3) and Vulkan (DOOM: The Dark Ages). In DOOM the optimization stayed active through 1280 × 720 → 1600 × 900 → 1280 × 720 without restarting. Existing settings are migrated. Pre-SR Neural Rendering takes priority when it can process the frame.
 - **DLSS-G preset C (Lite).** Enable Anti-tearing and choose Refined on supported setups, then restart the game. UI recomposition remains unavailable in Lite.
 - **Pre-SR Neural Rendering with Ray Reconstruction.** Available on compatible DirectX 12 integrations that supply the required depth and projection data. The current Ultra+ Ray Reconstruction route in STALKER 2 remains incompatible with Pre-SR.
 - **The Witcher 3 with ReShade.** Pre-SR, Post-SR and Final image Neural Rendering work in the tested DirectX 12 setup. Final image was tested with Ray Reconstruction and DLSS Frame Generation at 2×.

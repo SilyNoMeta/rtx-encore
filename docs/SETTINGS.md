@@ -102,7 +102,7 @@ FG is in **Frame rate → Frame generation**. They do not change render resoluti
 | :--- | :---: | :--- |
 | `dlssSrPreset` | `"game"` | `"game"`, `"default"`, `"a"`–`"f"` (legacy), `"j"`, `"k"`, `"l"`, `"m"` |
 | `dlssRrPreset` | `"game"` | `"game"`, `"default"`, `"a"`–`"c"` (legacy), `"d"`, `"e"`, `"f"` (RR2, Ray Reconstruction DLL 310.9.1 or later) |
-| `rrPerformance` | `true` | `true` enables experimental Ray Reconstruction Performance on compatible RTX 30 DirectX 12 setups using preset F and the qualified Witcher 3 runtime. Restart to apply. |
+| `rrPerformance` | `true` | `true` enables experimental Ray Reconstruction Performance on RTX 30 with preset F and a qualified DirectX 12 or Vulkan runtime. Restart to apply. |
 | `dlssFgPreset` | `"game"` | `"game"`, `"a"`, `"b"`, `"c"` |
 | `dlssFgLite` | `"game"` | Diagnostic only, JSON: `"game"`, `"off"`, `"on"` |
 | `dlssNrPreset` | `"b"` | Neural Rendering network with `nvngx_dlssnr.dll` 310.9.16: `"b"` (smaller, much faster), `"a"` (the network of 310.8.0) or `"auto"` (the file's choice, B). One network with 310.8.0. Applies live. The `nrPreset` of earlier files is read under this name, with its value; its `0` to `3` still read. |

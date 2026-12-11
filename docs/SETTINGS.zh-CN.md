@@ -100,7 +100,7 @@ NVIDIA 运行库的兼容性不再要求文件位于预设列表中。旧的 `pr
 | :--- | :---: | :--- |
 | `dlssSrPreset` | `"game"` | `"game"`、`"default"`、`"a"`–`"f"`（旧预设）、`"j"`、`"k"`、`"l"`、`"m"` |
 | `dlssRrPreset` | `"game"` | `"game"`、`"default"`、`"a"`–`"c"`（旧预设）、`"d"`、`"e"`、`"f"`（RR2，需 Ray Reconstruction DLL 310.9.1 或更新） |
-| `rrPerformance` | `true` | 设为 `true` 可在兼容的 RTX 30 DirectX 12 配置、预设 F 和已验证的《巫师 3》运行库环境中启用 Ray Reconstruction Performance。重启后生效。 |
+| `rrPerformance` | `true` | 设为 `true` 可在 RTX 30 上使用预设 F 和已验证的 DirectX 12 或 Vulkan 运行库时启用 Ray Reconstruction Performance。重启后生效。 |
 | `dlssFgPreset` | `"game"` | `"game"`、`"a"`、`"b"`、`"c"` |
 | `dlssFgLite` | `"game"` | 仅供诊断，JSON：`"game"`、`"off"`、`"on"` |
 | `dlssNrPreset` | `"b"` | 使用 `nvngx_dlssnr.dll` 310.9.16 时的 Neural Rendering 网络：`"b"`（更小、快得多）、`"a"`（310.8.0 的网络）或 `"auto"`（由文件选择，即 B）。310.8.0 只有一个网络。实时生效。旧文件中的 `nrPreset` 会以此名称连同取值读取；其 `0` 至 `3` 仍可读取。 |
