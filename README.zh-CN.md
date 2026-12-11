@@ -34,11 +34,11 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 </div>
 
-## 最新版本 2.5.3
+## 最新版本 2.6.0
 
-**修复 Neural Rendering 在使用两个图形队列的 Vulkan 游戏（例如《无人深空》）中一直不可用的问题。**
+**Encore 192 为 GeForce RTX 30 提供实验性的光线重建加速。** 本版本还修复了 DirectX 12 下 Neural Rendering 与 ReShade 的兼容性问题。
 
-**[下载 2.5.3](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.5.3)** · [版本说明](CHANGELOG.zh-CN.md#253) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[下载 2.6.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.6.0)** · [版本说明](CHANGELOG.zh-CN.md#260) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore 是一个独立的实验性模组，与 NVIDIA 没有关联，也未获得 NVIDIA 的认可。
@@ -55,6 +55,12 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 | **[2.1](CHANGELOG.zh-CN.md#210)** | 稳定游戏帧节奏让 XeFG X3–X6 更流畅，DirectX 11 和 Vulkan 中的附加帧生成可使用游戏自身的深度与运动数据。 |
 
 有问题、想对比设置或分享结果？[加入 Discord](https://discord.gg/Zwmq4Xc2Br)。所有版本见[完整更新日志](CHANGELOG.zh-CN.md)。
+
+### Encore 192 光线重建
+
+已在使用 RTX 3070 Ti 笔记本电脑 GPU 的《巫师 3》中验证。需要 **DirectX 12**、NVIDIA **R580 或更新版驱动**、**光线重建**、预设 **F**、DLSS **平衡模式**及 **2560 × 1440** 输出分辨率。目前支持该游戏安装中经过验证的 DLSS 光线重建 310.9.16.0 运行库变体。同版本号的其他变体可能回退到标准光线重建。
+
+在 Encore 设置中将 `dlssRrPreset` 设为 `"f"`，然后在 PowerShell 中执行 `$env:ENCORE_RR_192 = '1'`，并从同一个 PowerShell 会话启动游戏，使游戏继承该环境变量。若要恢复标准光线重建，请关闭游戏，在该会话中执行 `Remove-Item Env:ENCORE_RR_192`，然后重新启动游戏。Encore 已内置此选项所需的数据。此功能为实验性功能，默认关闭。
 
 ## 2.0.0：为没有 DLSS 的游戏带来 DLSS、XeSS、Neural Rendering 和帧生成
 
