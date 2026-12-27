@@ -51,6 +51,7 @@ Reconstruction can switch between DLSS and XeSS while playing in compatible game
 | `dynamicExperimental56` | `false` | Lets dynamic mode go up to X5 and X6. |
 | `flipMeteringBypass` | `"auto"` | Smooth out X3 / X4: `"auto"`, `true` or `false`. `true`: Streamline spaces the generated frames itself instead of the NVIDIA driver (DirectX 12 and Vulkan); `false`: the driver does. `"auto"`: RTX Encore measures how the generated frames reach the screen at X3 and above and learns which one this game needs, written to `flipMeteringLearned`. Restart the game to apply. See [Frame generation](FRAME-GENERATION.md#smooth-out-x3--x4). |
 | `flipMeteringLearned` | `""` | Written by RTX Encore when `flipMeteringBypass` is `"auto"`: `"bypass"` (Streamline paces the frames) or `"metering"` (the driver does). Applies at the next start; empty it to measure again. |
+| `dlssgQuickWarmup` | `true` | Shortens a DLSS-G warm-up wait that can cause stalls of about 50 to 100 ms when a game reaches its world. Only applies to a supported Streamline version. Set `false` if frame generation starts with tearing or uneven pacing. Restart to apply. |
 | `frameGenerationWithoutGameFg` | `false` | Frame generation for games that ship none, from the displayed image: DLSS Frame Generation (DirectX 11, DirectX 12 and Vulkan) with `frameGenerationEngine` `"game"` or `"dlss-fg"`, Intel XeFG (DirectX 12, DirectX 11 and Vulkan) with `"xefg"`. X2 when `mode` is `"game"`, the multiplier when it is `"fixed"`. The menu sets this through **Frame generation → Engine**; choose **None** to disable added generation. Needs the frame generation files beside the game's executable, which the Hub installs; turn Smooth Motion off. Experimental. Restart to apply. See [Games without DLSS](GAMES-WITHOUT-DLSS.md#frame-generation). |
 
 NVIDIA runtime compatibility no longer requires a file to appear in a fixed list. An old `providerPatchPolicy` entry is ignored. Intel runtime checks remain unchanged. Compatibility still depends on the features available in the runtime and game.
@@ -63,8 +64,9 @@ NVIDIA runtime compatibility no longer requires a file to appear in a fixed list
 | `dlssCustomScale` | `67` | Percent, `33` to `100`, with `"custom"` |
 | `fastSuperResolution` | `false` | RTX 30, DirectX 12: faster DLSS Super Resolution with preset M or L, about 16 to 20 % less GPU time per upscaled frame on the system measured, image very close to the original. Inactive on other cards. Restart to apply. See [Super Resolution](SUPER-RESOLUTION.md#fast-super-resolution-rtx-30). |
 | `dlssWithoutGameDlss` | `false` | Games without DLSS: DLAA or upscaling on the displayed image, with DLSS or XeSS. Experimental. See [Games without DLSS](GAMES-WITHOUT-DLSS.md). |
-| `dlssWithoutGameDlssEngine` | `"dlss"` | `"dlss"`, `"xess"`, `"nis"`, `"fsr1"` or `"mwsr"`. XeSS supports 1x to 3x and needs Intel runtimes. NIS, FSR 1 and MWSR are spatial upscalers and need no DLSS or Intel runtime. Applied live. |
+| `dlssWithoutGameDlssEngine` | `"dlss"` | `"dlss"`, `"xess"`, `"nis"`, `"fsr1"`, `"mwsr"` (MWSR Performance), `"mwsr-quality"` or `"sgsr"` (Snapdragon GSR v1, SDR only). XeSS supports 1x to 3x and needs Intel runtimes. NIS, FSR 1, MWSR and SGSR are spatial upscalers and need no DLSS or Intel runtime. Applied live. |
 | `dlssWithoutGameDlssOutput` | `"game"` | `"game"` (DLAA at the game's resolution) or `"screen"` (upscaling to the screen's resolution; the game in windowed mode at a lower resolution). |
+| `fgFlowScale` | `100` | Resolution of motion estimation for added frame generation, from 33 to 100 percent per axis. At 33, the estimator uses one third of the width and height. Lower values can save GPU time at the cost of precision. The output, game vectors, Smooth Motion and estimation shared with temporal reconstruction or Neural Rendering keep their own resolution. |
 | `presentOpticalFlow` | `"game"` | Motion source for added frame generation, NR Final image mode and games without DLSS. `"game"` prefers the game's captured motion vectors when available and falls back to `"encore"`. `"encore"` uses RTX Encore's shaders, `"shader"` uses vort_Motion's method, and `"quality"` or `"fast"` uses NVIDIA Optical Flow. |
 
 ### `superResolutionInputs`
@@ -146,7 +148,7 @@ model executed. Leave `"game"` selected to preserve the existing behavior.
 | Key | Default | Values |
 | :--- | :---: | :--- |
 | `nrEnabled` | `false` | Turns Neural Rendering on. |
-| `nrPlacement` | `"after-sr"` | `"after-sr"` for Post-SR, `"before-sr"` for experimental Pre-SR, or `"present"` for Final image mode before presentation, with separate HUD handling where supported. `"present"` works independently of `nrWithoutGameDlss`, can follow compatible DirectX 11 NIS or FSR 1 and has separate [requirements](NEURAL-RENDERING.md#present-mode). Set `"after-sr"` manually before returning to a release without Final image mode. |
+| `nrPlacement` | `"present"` | `"after-sr"` for Post-SR, `"before-sr"` for experimental Pre-SR, or `"present"` for Final image mode before presentation, with separate HUD handling where supported. `"present"` works independently of `nrWithoutGameDlss`, can follow compatible DirectX 11 NIS or FSR 1 and has separate [requirements](NEURAL-RENDERING.md#present-mode). Set `"after-sr"` manually before returning to a release without Final image mode. |
 | `nrPasses` | `1` | `1` to `4` |
 | `nrLaterPassLocalTone` | `0` | Tone applied after pass one, `0` to `2` |
 | `nrResolution` | `"render"` | `"render"`, `"output"`, `"quality"`, `"balanced"`, `"performance"`, `"ultra-performance"`, `"custom"`. Pre-SR always uses render size. In Final image mode, `"render"` uses the game’s render size as its starting point, or output size if the render size is unavailable. |
@@ -158,7 +160,7 @@ model executed. Leave `"game"` selected to preserve the existing behavior.
 | `nrAutoMask` | `false` | Character mask; needed for `nrSkinStructure` |
 | `nrSkinStructure` | `1` | `0` to `2` |
 | `nrHdrExposure` | `1` | HDR games: brightness given to NR |
-| `nrPrecision` | `"exact"` | `"exact"` or `"fast"` (RTX 20 and RTX 30). Restart to apply. |
+| `nrPrecision` | `"fast"` | `"exact"` or `"fast"` (RTX 20 and RTX 30). Restart to apply. |
 | `nrWithoutGameDlss` | `false` | Games without DLSS: NR on the displayed image. Experimental. See [Games without DLSS](GAMES-WITHOUT-DLSS.md). |
 
 #### Foveated NR (experimental)

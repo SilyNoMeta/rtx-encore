@@ -49,6 +49,7 @@
 | `dynamicExperimental56` | `false` | 允许动态模式达到 X5 和 X6。 |
 | `flipMeteringBypass` | `"auto"` | 平滑 X3 / X4：`"auto"`、`true` 或 `false`。`true`：由 Streamline 自行安排生成帧的间隔，而不是交给 NVIDIA 驱动（DirectX 12 和 Vulkan）；`false`：由驱动安排。`"auto"`：RTX Encore 测量 X3 及以上时生成帧到达屏幕的方式，并学习该游戏需要哪一种，写入 `flipMeteringLearned`。需重启游戏生效。参见[帧生成](FRAME-GENERATION.zh-CN.md#平滑-x3--x4)。 |
 | `flipMeteringLearned` | `""` | `flipMeteringBypass` 为 `"auto"` 时由 RTX Encore 写入：`"bypass"`（Streamline 安排帧的节奏）或 `"metering"`（驱动安排）。下次启动生效；清空以重新测量。 |
+| `dlssgQuickWarmup` | `true` | 缩短 DLSS-G 预热等待；该等待可能在进入游戏世界时造成约 50 至 100 毫秒的卡顿。仅适用于受支持的 Streamline 版本。如果帧生成启动时出现撕裂或帧节奏不均，请设为 `false`。需重启。 |
 | `frameGenerationWithoutGameFg` | `false` | 为没有帧生成的游戏基于显示的画面生成帧：`frameGenerationEngine` 为 `"game"` 或 `"dlss-fg"` 时使用 DLSS 帧生成（DirectX 12 和 Vulkan），为 `"xefg"` 时使用 Intel XeFG（DirectX 12、DirectX 11 和 Vulkan）。`mode` 为 `"game"` 时 X2，为 `"fixed"` 时使用所选倍率。需要游戏可执行文件旁边的帧生成文件（由 Hub 安装）；请关闭 Smooth Motion。实验性功能。需重启生效。参见[没有 DLSS 的游戏](GAMES-WITHOUT-DLSS.zh-CN.md#帧生成)。 |
 
 NVIDIA 运行库的兼容性不再要求文件位于预设列表中。旧的 `providerPatchPolicy` 设置将被忽略。Intel 运行库检查保持不变。兼容性仍取决于运行库和游戏提供的功能。
@@ -61,8 +62,9 @@ NVIDIA 运行库的兼容性不再要求文件位于预设列表中。旧的 `pr
 | `dlssCustomScale` | `67` | `"custom"` 时的百分比，`33` 至 `100` |
 | `fastSuperResolution` | `false` | RTX 30、DirectX 12：在预设为 M 或 L 时加速 DLSS 超分辨率，在测量的系统上每个放大帧约减少 16% 至 20% 的 GPU 时间，画面与原版非常接近。在其他显卡上不起作用。需重启游戏。见[超分辨率](SUPER-RESOLUTION.zh-CN.md#fast-super-resolution-rtx-30)。 |
 | `dlssWithoutGameDlss` | `false` | 没有 DLSS 的游戏：使用 DLSS 或 XeSS 对显示的画面运行 DLAA 或放大。实验性功能。参见[没有 DLSS 的游戏](GAMES-WITHOUT-DLSS.zh-CN.md)。 |
-| `dlssWithoutGameDlssEngine` | `"dlss"` | 可选 `"dlss"`、`"xess"`、`"nis"`、`"fsr1"` 或 `"mwsr"`。XeSS 支持 1x 到 3x，需要 Intel 运行库。NIS、FSR 1 和 MWSR 是空间缩放引擎，无需 DLSS 或 Intel 运行库。即时生效。 |
+| `dlssWithoutGameDlssEngine` | `"dlss"` | 可选 `"dlss"`、`"xess"`、`"nis"`、`"fsr1"`、`"mwsr"`（MWSR Performance）、`"mwsr-quality"` 或 `"sgsr"`（Snapdragon GSR v1，仅支持 SDR）。XeSS 支持 1x 到 3x，需要 Intel 运行库。NIS、FSR 1、MWSR 和 SGSR 是空间缩放引擎，无需 DLSS 或 Intel 运行库。即时生效。 |
 | `dlssWithoutGameDlssOutput` | `"game"` | `"game"`（游戏分辨率下的 DLAA）或 `"screen"`（放大到屏幕分辨率；游戏使用较低分辨率的窗口化模式）。 |
+| `fgFlowScale` | `100` | 额外帧生成的运动估计分辨率，每个方向可设为 33% 到 100%。设为 33 时，宽度和高度均为原来的三分之一。较低的值可节省 GPU 时间，但可能降低精度。输出、游戏运动矢量、Smooth Motion 以及与时域重建或神经渲染共享的运动估计保持原有分辨率。 |
 | `presentOpticalFlow` | `"game"` | 用于额外帧生成、NR 最终画面模式和没有 DLSS 的游戏的运动来源。`"game"` 优先使用捕获到的游戏运动矢量；不可用时回退到 `"encore"`。`"encore"` 使用 RTX Encore 的着色器，`"shader"` 使用 vort_Motion 的方法，`"quality"` 或 `"fast"` 使用 NVIDIA Optical Flow。 |
 
 ### `superResolutionInputs`
@@ -138,7 +140,7 @@ Fast frame generation 仅使用适合当前合成模式的优化。
 | 键 | 默认 | 值 |
 | :--- | :---: | :--- |
 | `nrEnabled` | `false` | 开启 Neural Rendering。 |
-| `nrPlacement` | `"after-sr"` | `"after-sr"` 对应 Post-SR，`"before-sr"` 对应实验性 Pre-SR，`"present"` 对应最终画面模式，处理呈现前的画面，兼容配置可单独处理 HUD。`"present"` 独立于 `nrWithoutGameDlss`，可在兼容的 DirectX 11 配置中接在 NIS 或 FSR 1 之后，有单独的[使用条件](NEURAL-RENDERING.zh-CN.md#present-模式)。若要回退到没有最终画面模式的版本，请先手动改回 `"after-sr"`。 |
+| `nrPlacement` | `"present"` | `"after-sr"` 对应 Post-SR，`"before-sr"` 对应实验性 Pre-SR，`"present"` 对应最终画面模式，处理呈现前的画面，兼容配置可单独处理 HUD。`"present"` 独立于 `nrWithoutGameDlss`，可在兼容的 DirectX 11 配置中接在 NIS 或 FSR 1 之后，有单独的[使用条件](NEURAL-RENDERING.zh-CN.md#present-模式)。若要回退到没有最终画面模式的版本，请先手动改回 `"after-sr"`。 |
 | `nrPasses` | `1` | `1` 至 `4` |
 | `nrLaterPassLocalTone` | `0` | 第一遍之后应用的色调，`0` 至 `2` |
 | `nrResolution` | `"render"` | `"render"`、`"output"`、`"quality"`、`"balanced"`、`"performance"`、`"ultra-performance"`、`"custom"`。Pre-SR 始终使用渲染尺寸。在最终画面模式下，`"render"` 以游戏的渲染尺寸为基准，无法获取时改用输出尺寸。 |
@@ -150,7 +152,7 @@ Fast frame generation 仅使用适合当前合成模式的优化。
 | `nrAutoMask` | `false` | 人物遮罩；`nrSkinStructure` 需要它 |
 | `nrSkinStructure` | `1` | `0` 至 `2` |
 | `nrHdrExposure` | `1` | HDR 游戏：提供给 NR 的亮度 |
-| `nrPrecision` | `"exact"` | `"exact"` 或 `"fast"`（RTX 20 和 RTX 30）。需重启。 |
+| `nrPrecision` | `"fast"` | `"exact"` 或 `"fast"`（RTX 20 和 RTX 30）。需重启。 |
 | `nrWithoutGameDlss` | `false` | 没有 DLSS 的游戏：对显示的画面运行 NR。实验性功能。参见[没有 DLSS 的游戏](GAMES-WITHOUT-DLSS.zh-CN.md)。 |
 
 #### 中央优先 NR（实验性）

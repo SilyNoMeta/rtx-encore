@@ -31,7 +31,7 @@ Les options qui consomment davantage de VRAM sont désactivées par défaut.
 
 ## Pre-SR expérimental et comparaison A/B
 
-**Post-SR** reste le défaut. **Pre-SR** applique NR à l’entrée avant DLSS Super
+**Image finale** est le défaut des nouvelles configurations depuis la 2.8.0 ; un placement enregistré est conservé. **Pre-SR** applique NR à l’entrée avant DLSS Super
 Resolution, à la taille de rendu, en une à quatre passes avec profil de modèle
 et apparence indépendants. Le ruban indique l’ordre demandé ; vérifier le mode
 effectif. Pre-SR utilise normalement DLSS SR avec une entrée uniforme. Le DLAA,
@@ -134,7 +134,7 @@ NR se prépare en arrière-plan : les premières images peuvent rester telles qu
 | **Strength** | 100 % | L'intensité de l'effet, de 0 à 200 %. |
 | **Style** | Default | Le rendu de l'image : Default, Natural ou Cinematic. |
 | **Passes** | 1 | NR peut être appliqué de nouveau à son propre résultat, jusqu'à quatre fois. Chaque passe coûte du temps GPU et de la VRAM, et davantage de passes ne garantit pas une meilleure image. |
-| **Precision** | Exact | Moteur NVIDIA, RTX 20 et RTX 30 : *Fast* réduit le temps NR, avec environ 17 % mesurés sur RTX 30 et de petites différences d'image. |
+| **Precision** | Fast | Moteur NVIDIA, RTX 20 et RTX 30 : *Fast* réduit le temps NR, avec environ 17 % mesurés sur RTX 30 et de petites différences d'image. |
 | **NR model preset** | B | Avec `nvngx_dlssnr.dll` 310.9.16 : **B** est un réseau plus petit et bien plus rapide, **A** le plus grand, celui que 310.8.0 exécute, **DLL default** laisse le fichier choisir (B). Avec 310.8.0, chaque choix exécute son unique réseau. Il se trouve à côté des presets de modèle SR et RR (onglet **Image quality**, Upscaling) et s'applique en direct. |
 
 Dans un test local en 1080p sur une RTX 3070 Ti Laptop, le réseau B a pris environ 15 ms de temps NR et le réseau A
@@ -147,7 +147,7 @@ NR. Ces options ont des compromis différents ; leurs gains ne sont pas des pour
 
 | Réglage | Moteur | Défaut | Gain et compromis |
 | :--- | :--- | :---: | :--- |
-| **Precision : Fast** | NVIDIA sur RTX 30 | Exact | Traitement plus rapide, avec une image légèrement différente. Les 17 % mesurés ci-dessus concernent NVIDIA, uniquement. Relancez le jeu pour appliquer. |
+| **Precision : Fast** | NVIDIA sur RTX 30 | Fast | Traitement plus rapide, avec une image légèrement différente. Les 17 % mesurés ci-dessus concernent NVIDIA, uniquement. Relancez le jeu pour appliquer. |
 | **Avoid NR padding** | NVIDIA | Désactivé | Autorise une taille NR voisine plus petite, au plus 2 % de moins par axe. Peut changer l'image NR ; ne change pas la taille de rendu DLSS. S'applique en direct. |
 | **NR frames in flight** | NVIDIA, DirectX 12 avec Reflex | 0 | Limite les images NR en attente à 1 ou 2 ; la génération d'images active utilise au moins 2. S'applique en direct ; son effet sur les performances en jeu reste à vérifier. |
 
@@ -182,8 +182,8 @@ RTX 3070 Ti Laptop (2560×1440, DLSS à 58 %, génération d'images X3) :
 | NR activé, Precision Fast | 82 | 76 |
 | NR activé, Precision Fast, Resolution Performance | 90 | 83 |
 
-Il s'agit des **FPS affichés avec la génération d'images X3**, avec le moteur NR NVIDIA. Dans ce test, passer des
-réglages par défaut à Precision Fast et Resolution Performance augmente les FPS affichés de 18 % (76 à 90 FPS).
+Il s'agit des **FPS affichés avec la génération d'images X3**, avec le moteur NR NVIDIA. Dans ce test, passer de
+Precision Exact à Precision Fast et Resolution Performance augmente les FPS affichés de 18 % (76 à 90 FPS).
 Le chiffre de 17 % concerne le temps de traitement NR. Ces mesures s’appliquent au chemin de reconstruction DLSS testé avec la génération d’images X3.
 
 ## Quand quelque chose ne fonctionne pas

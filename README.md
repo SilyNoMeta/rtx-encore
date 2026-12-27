@@ -12,8 +12,8 @@ for GeForce RTX 20, RTX 30 and RTX 40 — now in games that ship no DLSS too.**
 
 A built-in menu, with RTX Encore Hub to install the mod and its required runtimes.
 
-[![Latest release](https://img.shields.io/github/v/release/SilyNoMeta/rtx-encore?include_prereleases&style=for-the-badge&label=Latest&color=76b900)](https://github.com/SilyNoMeta/rtx-encore/releases)
-[![Downloads](https://img.shields.io/github/downloads/SilyNoMeta/rtx-encore/total?style=for-the-badge&color=2f81f7)](https://github.com/SilyNoMeta/rtx-encore/releases)
+[![Latest release](assets/badge-version.svg)](https://github.com/SilyNoMeta/rtx-encore/releases/latest)
+[![Downloads](assets/badge-downloads.svg)](https://github.com/SilyNoMeta/rtx-encore/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/SilyNoMeta)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/silynometa)
 [![Join the Discord](https://img.shields.io/badge/Join_Discord-454FC4?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Zwmq4Xc2Br)
@@ -34,11 +34,11 @@ A built-in menu, with RTX Encore Hub to install the mod and its required runtime
 
 </div>
 
-## Latest release 2.7.0
+## Latest release 2.8.0
 
-DLSS-G preset C gains refined anti-artifact protection. The update also improves Neural Rendering with ReShade and fixes XeFG in Miles Morales.
+Adds Flow Scale to reduce the GPU cost of added frame generation, plus two spatial upscalers. The update also fixes a startup freeze and a slowdown that could grow during DirectX 12 sessions.
 
-**[Download 2.7.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.7.0)** · [Release notes](CHANGELOG.md#270) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Download 2.8.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.8.0)** · [Release notes](CHANGELOG.md#280) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore is an independent, experimental mod. It is not affiliated with or endorsed by NVIDIA.
@@ -49,7 +49,10 @@ DLSS-G preset C gains refined anti-artifact protection. The update also improves
 
 | Version | What it brought |
 | :--- | :--- |
-| **[2.4](CHANGELOG.md#240)** | NR placement per pass, FXAA/SMAA with HDR across DirectX and Vulkan, DLSS custom scales down to 33%, mod-version selection in the Hub, and the fix for game FG menus stuck at X2. |
+| **[2.7](CHANGELOG.md#270)** | Ray Reconstruction Performance on DirectX 12 and Vulkan, refined protection for DLSS-G preset C, Pre-SR Neural Rendering with Ray Reconstruction. |
+| **[2.6](CHANGELOG.md#260)** | First faster Ray Reconstruction profile for RTX 30, DirectX 12 Neural Rendering fix with ReShade. |
+| **[2.5](CHANGELOG.md#250)** | MWSR spatial upscaling, wider XeSS and XeFG support on Vulkan, NVIDIA 621.35, 621.40 and 621.47 drivers. |
+| **[2.4](CHANGELOG.md#240)** | NR placement per pass, FXAA/SMAA with HDR across DirectX and Vulkan, DLSS custom scales down to 33%, mod-version selection in the Hub, Korean menu (2.4.2). |
 | **[2.3](CHANGELOG.md#230)** | Final image Neural Rendering, game motion vectors by default, a redesigned in-game Console, FSR 1 with HDR. |
 | **[2.2](CHANGELOG.md#220)** | NVIDIA Image Scaling (NIS) for games without DLSS, optional FXAA/SMAA, customizable overlay, XeFG on RTX 20. |
 | **[2.1](CHANGELOG.md#210)** | Steady game pacing for smoother XeFG X3–X6, game depth and motion for added frame generation in DirectX 11 and Vulkan. |
@@ -64,18 +67,18 @@ In Vulkan, tested in **DOOM: The Dark Ages** on the RTX 3070 Ti Laptop GPU with 
 
 **Ray Reconstruction Performance (experimental)** defaults to on. Set **RR model preset** to **F (RR2)** and restart if you change the Performance switch. Set `rrPerformance` to `false` in the menu or beside `dlssRrPreset` in `rtx-encore.jsonc` to use standard Ray Reconstruction. RTX Encore migrates the previous `rrEncore192` value.
 
-## 2.0.0: DLSS, XeSS, Neural Rendering and frame generation for games without DLSS
+## Games without DLSS: upscaling, Neural Rendering and frame generation
 
-Many games ship no DLSS at all. RTX Encore 2.0.0 brings them **NVIDIA DLSS Super Resolution or DLAA, Intel XeSS, Neural Rendering and frame generation**, from the image they display, in **DirectX 11, DirectX 12 and Vulkan**, without ReShade or any other tool. The game needs nothing: no DLSS, no motion vectors, no frame generation of its own.
+Many games ship no DLSS at all. RTX Encore brings them **NVIDIA DLSS Super Resolution or DLAA, Intel XeSS, spatial upscaling, Neural Rendering and frame generation**, from the image they display, in **DirectX 11, DirectX 12 and Vulkan**, without ReShade or any other tool. The game needs no DLSS, motion vectors or frame generation of its own.
 
 | | |
 | :--- | :--- |
-| 🔍 **Upscaling** | DLAA at the game's resolution, or a lower game resolution upscaled to the screen's, with **DLSS** or **XeSS** (XeSS on NVIDIA Tensor Cores in DirectX 12). |
+| 🔍 **Upscaling** | **DLSS** or **XeSS**, as DLAA at the game's resolution or upscaled to the screen's. Or a spatial engine that needs no DLSS or Intel runtime: **MWSR Performance**, **MWSR Quality**, **SGSR v1** (SDR only), **NIS** or **FSR 1**, with optional SMAA or FXAA. |
 | ✨ **Neural Rendering** | NVIDIA's NR on the displayed image, with every RTX Encore NR control. |
 | 🎞️ **Frame generation** | **DLSS Frame Generation** X2 to X6 in DirectX 11, DirectX 12 and Vulkan; **Intel XeFG** up to X6 in DirectX 12 (Tensor Cores), Vulkan (HDR10 included) and DirectX 11. Change the multiplier while playing. |
-| 🧭 **Motion estimation** | RTX Encore's own estimation, on the graphics card, or vort_Motion's shader method, or NVIDIA Optical Flow. |
+| 🧭 **Motion estimation** | The game's own motion vectors when Encore can capture them, otherwise RTX Encore's estimation, vort_Motion's shader method or NVIDIA Optical Flow. **Flow Scale** lowers the estimation resolution to save GPU time. |
 
-Press **Insert**, then choose the **Engine** in Upscaling and Frame generation: **None**, **DLSS / XeSS**, or **DLSS-FG / XeFG** as appropriate. Native integrations keep **Game**. [Setup, requirements and limits](docs/GAMES-WITHOUT-DLSS.md).
+Press **Insert**, then choose the **Engine** in Upscaling and Frame generation. Native integrations keep **Game**. [Setup, requirements and limits](docs/GAMES-WITHOUT-DLSS.md).
 
 | 🎞️ **[Frame generation](docs/FRAME-GENERATION.md)** | 🌀 **[Smooth Motion](docs/SMOOTH-MOTION.md)** | ✨ **[Neural Rendering](docs/NEURAL-RENDERING.md)** | 🎮 **[Games without DLSS](docs/GAMES-WITHOUT-DLSS.md)** |
 | :--- | :--- | :--- | :--- |
@@ -100,19 +103,20 @@ XeSS, XeFG and the native XeFG → DLSS FG adapter are experimental and require 
 | 🔆 | **[Live sharpening](docs/SUPER-RESOLUTION.md)** | Off / Game / Custom, after reconstruction and NR. Custom 0–100%, default 30%; appearance and Vulkan operation remain unvalidated. |
 | 🎞️ | **[Frame generation X2 to X6](docs/FRAME-GENERATION.md)** | DLSS Multi Frame Generation on RTX 20, 30 and 40, in games with compatible DLSS or native Intel frame generation. Fixed multiplier, Dynamic mode with a target frame rate, or the game's own choice. |
 | 🛡️ | **Cleaner generated frames** | Protection against tearing on thin geometry (fences, wires, foliage) and against artifacts in moving shadows; sharp HUD and text. |
-| ⚡ | **Lighter frame generation** | A performance option that lowers the GPU cost of each generated frame without changing the image. Pushed even further in 1.6.0: on an RTX 4090, a generated frame costs 34 % less GPU time than with the option off at 1080p X2, 16 % at 1080p X6. |
-| 🌀 | **[Smooth Motion on RTX 20 / 30](docs/SMOOTH-MOTION.md)** | NVIDIA's driver frame interpolation, including games without DLSS: DirectX 11, DirectX 12 and Vulkan on RTX 30; **experimental RTX 20 support** in DirectX 12 with driver 621.01 and V1 / V2 variants. Off by default. |
-| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.md)** | NR on RTX 20, 30 and 40, with RTX Encore's own performance options for Ampere: optimized processing, Fast precision, independent NR resolution. One to four passes, a style for each, HDR support. Experimental, off by default. |
-| 🎮 | **[Games without DLSS](docs/GAMES-WITHOUT-DLSS.md)** | DLSS or XeSS upscaling (DLAA or to the screen's resolution), Neural Rendering and frame generation (DLSS Frame Generation or Intel XeFG, X2 to X6) in DirectX 11, DirectX 12 and Vulkan games that ship no DLSS, from the image they display, with RTX Encore's own motion estimation. New in 2.0.0. Experimental, off by default. |
-| ⚡ | **[XeSS and XeFG on NVIDIA Tensor Cores](docs/INTEL-ENGINES.md)** | Independent experimental XeSS reconstruction and XeFG frame generation options. DirectX 12, with additional DirectX 11/Vulkan routes since 2.1.0; XeFG also admits RTX 20 from 2.2.0. Off by default; an active route shows a **Tensor Cores** badge. Availability and game validation vary by route and GPU. |
-| 🎛️ | **[Built-in menu and overlay](docs/MENU-AND-OVERLAY.md)** | Press **Insert** in the game: every setting, the state of each feature, and an overlay with frame rate, multiplier, frame pacing, GPU and VRAM. DirectX 11, DirectX 12 and Vulkan. In eleven languages since 2.0.0. |
+| ⚡ | **Lighter frame generation** | A performance option that lowers the GPU cost of each generated frame without changing the image: on an RTX 4090, 34 % less GPU time per generated frame at 1080p X2 and 16 % at 1080p X6. **Flow Scale** also reduces motion estimation cost for added frame generation, with lower precision at low values. |
+| 🌀 | **[Smooth Motion](docs/SMOOTH-MOTION.md)** | NVIDIA's driver frame interpolation, including games without DLSS: DirectX 11, DirectX 12 and Vulkan on RTX 30, **experimental on RTX 20** in DirectX 12, with [specific driver versions](docs/SMOOTH-MOTION.md#requirements). Optional Low Latency pacing in DirectX 12 (experimental). Off by default. |
+| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.md)** | NR on RTX 20, 30 and 40, before or after Super Resolution, or on the final image. One to four passes with their own style and placement, an NR resolution independent of DLSS, HDR support. Experimental, off by default. |
+| 💡 | **[Ray Reconstruction Performance](#ray-reconstruction-performance)** | A faster Ray Reconstruction path for RTX 30 with preset F and a qualified runtime, in DirectX 12 and Vulkan. Experimental, on by default. |
+| 🎮 | **[Games without DLSS](docs/GAMES-WITHOUT-DLSS.md)** | DLSS, XeSS or spatial upscaling, Neural Rendering and frame generation (DLSS Frame Generation or Intel XeFG, X2 to X6) from the displayed image, in DirectX 11, DirectX 12 and Vulkan. Experimental, off by default. |
+| ⚡ | **[XeSS and XeFG on NVIDIA Tensor Cores](docs/INTEL-ENGINES.md)** | Separate experimental options for XeSS reconstruction and XeFG frame generation, including DirectX 12 games that ship a compatible XeSS. Off by default; an active route shows a **Tensor Cores** badge. Availability and game validation vary by route, driver and GPU. |
+| 🎛️ | **[Built-in menu and overlay](docs/MENU-AND-OVERLAY.md)** | Press **Insert** in the game: every setting, the state of each feature, and an overlay with frame rate, multiplier, frame pacing, GPU and VRAM. DirectX 11, DirectX 12 and Vulkan, in twelve languages. |
 | 🚀 | **[Fast super resolution on RTX 30](docs/SUPER-RESOLUTION.md)** | A faster DLSS Super Resolution for RTX 30 in DirectX 12 games with preset M or L: about 16 to 20 % less GPU time per upscaled frame on the system measured, with an image very close to the original. Off by default. |
 | 🔍 | **DLSS render resolution** | Choose DLAA, Ultra (75%), Quality, Balanced, Performance, Ultra Performance or a custom scale in games that already use DLSS. |
 | 🧩 | **One universal file** | `rtx-encore.dll` takes the name the game loads (`version.dll`, `dinput8.dll`, `winmm.dll`, `dxgi.dll` and fifteen others) or runs as an `.asi` plugin. |
 
 ## Neural Rendering built for Ampere
 
-RTX Encore offers optimized NVIDIA NR processing, optional Fast precision and an NR resolution independent of DLSS. One to four passes and per-pass appearance controls remain available. [See the controls and measurements](docs/NEURAL-RENDERING.md).
+RTX Encore optimizes NVIDIA NR processing and uses Fast precision by default on RTX 20 and RTX 30, with small image differences; choose Exact for the original output. NR resolution is independent of DLSS, and each of the one to four passes keeps its own appearance controls. [See the controls and measurements](docs/NEURAL-RENDERING.md).
 
 ## Supported hardware
 
@@ -120,7 +124,7 @@ RTX Encore offers optimized NVIDIA NR processing, optional Fast precision and an
 | :--- | :---: | :---: | :---: |
 | RTX 40 | ✅ | provided by NVIDIA | ✅ |
 | RTX 30 | ✅ | ✅ | ✅ |
-| RTX 20 | 🧪 experimental | 🧪 experimental (DirectX 12, driver 621.01) | 🧪 experimental |
+| RTX 20 | 🧪 experimental | 🧪 experimental ([DirectX 12, listed drivers](docs/SMOOTH-MOTION.md#rtx-20)) | 🧪 experimental |
 
 RTX Encore is made for RTX 20, 30 and 40; RTX 50 cards get frame generation and Smooth Motion from NVIDIA.
 Details, graphics APIs, driver and game notes: **[Compatibility](docs/COMPATIBILITY.md)**.
@@ -138,7 +142,7 @@ keep it and the NVIDIA files it works with up to date.
 | ↩️ | **A way back.** Every replaced file is backed up first, and **Restore game** puts the game back as it was. |
 | 🎚️ | **Settings explained.** A form for the settings file, where what has no effect on your card is greyed out. |
 | 🩺 | **A first check.** **Launch and verify** watches the game's first minute and says whether the mod loaded. |
-| 👥 | **Community profiles.** Settings per game shared by other players, ranked for your machine, to import with a way back, or to share your own. New since Hub 1.0.0-rc.2, and experimental. |
+| 👥 | **Community profiles.** Settings per game shared by other players, ranked for your machine, to import with a way back, or to share your own. Experimental. |
 
 Download the stable Hub from **[its releases](https://github.com/SilyNoMeta/rtx-encore-hub/releases)**, as an installer or portable ZIP. Manual installation, below, remains available.
 

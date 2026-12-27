@@ -30,7 +30,7 @@ Vulkan 还实验性地接受 RTX 50。使用官方构建在真实 RTX 20、RTX 4
 
 ## 实验性Pre-SR与A/B比较
 
-默认仍为**Post-SR**。**Pre-SR**在DLSS Super Resolution之前处理渲染输入，
+从 2.8.0 起，新配置默认使用**最终画面**；已保存的位置会保留。**Pre-SR**在DLSS Super Resolution之前处理渲染输入，
 使用渲染分辨率，支持一至四遍处理，每遍可独立设置模型和外观。
 流程条表示请求的顺序；比较前请检查实际模式。Pre-SR 通常使用普通 DLSS SR 和均匀输入，
 此模式不支持 DLAA、注视点处理或避免 NR 填充。
@@ -114,7 +114,7 @@ NR 在后台准备：最初几帧可能保留 DLSS 原本的画面。菜单顶�
 | **Strength** | 100 % | 效果强度，0 至 200 %。 |
 | **Style** | Default | 画面风格：Default、Natural 或 Cinematic。 |
 | **Passes** | 1 | NR 可以对自己的输出再次处理，最多四遍。每遍都会消耗 GPU 时间和显存，更多遍不保证画面更好。 |
-| **Precision** | Exact | NVIDIA 引擎的 RTX 20 和 RTX 30：Fast 减少 NR 时间，在 RTX 30 上实测约 17 %，画面有轻微差异。需重启游戏生效。 |
+| **Precision** | Fast | NVIDIA 引擎的 RTX 20 和 RTX 30：Fast 减少 NR 时间，在 RTX 30 上实测约 17 %，画面有轻微差异。需重启游戏生效。 |
 | **NR model preset** | B | 使用 `nvngx_dlssnr.dll` 310.9.16 时：**B** 是更小、快得多的网络，**A** 是 310.8.0 所运行的较大网络，**DLL default** 由该文件自行选择（B）。使用 310.8.0 时，任何选项都运行其唯一的网络。它位于 SR 和 RR 模型预设旁边（**Image quality** 页，Upscaling），实时生效。 |
 
 在 RTX 3070 Ti Laptop 上的 1080p 本地测试中，网络 B 的 NR 时间约 15 ms，网络 A 约 27 ms。B 的画面与 A 不同。
@@ -127,7 +127,7 @@ NR 在后台准备：最初几帧可能保留 DLSS 原本的画面。菜单顶�
 
 | 设置 | 引擎 | 默认 | 收益与取舍 |
 | :--- | :--- | :---: | :--- |
-| **Precision：Fast** | RTX 30 上的 NVIDIA | Exact | 处理更快，画面略有差异。上述 17 % 测量针对 NVIDIA 引擎，需重启。 |
+| **Precision：Fast** | RTX 30 上的 NVIDIA | Fast | 处理更快，画面略有差异。上述 17 % 测量针对 NVIDIA 引擎，需重启。 |
 | **Avoid NR padding** | NVIDIA | 关闭 | 允许 NR 使用略小的相邻尺寸，每个方向最多减少 2 %。可能改变 NR 画面，不改变 DLSS 渲染尺寸。实时生效。 |
 | **NR frames in flight** | 支持 Reflex 的 DirectX 12 游戏中的 NVIDIA 引擎 | 0 | 将待完成的 NR 帧数限制为 1 或 2；帧生成启用时至少使用 2。实时生效，游戏内性能影响仍待验证。 |
 
@@ -160,7 +160,7 @@ NR 处理画面时会增加 GPU 工作量。在 RTX 3070 Ti Laptop、2560×1440�
 | NR 开启，Precision Fast | 82 | 76 |
 | NR 开启，Precision Fast，Resolution Performance | 90 | 83 |
 
-这些是使用 NVIDIA NR 引擎、**帧生成 X3 的显示 FPS**。在此测试中，从默认设置改为 Precision Fast 和
+这些是使用 NVIDIA NR 引擎、**帧生成 X3 的显示 FPS**。在此测试中，从 Precision Exact 改为 Precision Fast 和
 Resolution Performance，显示帧率提高 18 %（76 至 90 FPS）。这不是游戏 FPS 提高 17 % 的测量：17 % 指 NR
 处理时间的减少。这些结果适用于测试所用的 DLSS 重建和 X3 帧生成配置。
 

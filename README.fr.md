@@ -12,8 +12,8 @@ pour les GeForce RTX 20, RTX 30 et RTX 40 — désormais aussi dans les jeux san
 
 Un menu intégré, avec RTX Encore Hub pour installer le mod et les runtimes nécessaires.
 
-[![Dernière version](https://img.shields.io/github/v/release/SilyNoMeta/rtx-encore?include_prereleases&style=for-the-badge&label=Version&color=76b900)](https://github.com/SilyNoMeta/rtx-encore/releases)
-[![Téléchargements](https://img.shields.io/github/downloads/SilyNoMeta/rtx-encore/total?style=for-the-badge&label=T%C3%A9l%C3%A9chargements&color=2f81f7)](https://github.com/SilyNoMeta/rtx-encore/releases)
+[![Dernière version](assets/badge-version.fr.svg)](https://github.com/SilyNoMeta/rtx-encore/releases/latest)
+[![Téléchargements](assets/badge-downloads.fr.svg)](https://github.com/SilyNoMeta/rtx-encore/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/SilyNoMeta)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/silynometa)
 [![Rejoindre le Discord](https://img.shields.io/badge/Rejoindre_Discord-454FC4?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Zwmq4Xc2Br)
@@ -34,11 +34,11 @@ Un menu intégré, avec RTX Encore Hub pour installer le mod et les runtimes né
 
 </div>
 
-## Dernière version 2.7.0
+## Dernière version 2.8.0
 
-Le preset C de DLSS-G gagne une protection affinée contre les artefacts. La mise à jour améliore aussi le Neural Rendering avec ReShade et corrige XeFG dans Miles Morales.
+Ajoute Flow Scale, qui réduit le coût GPU de la génération d’images ajoutée, et deux moteurs spatiaux. La mise à jour corrige aussi un blocage au démarrage et un ralentissement qui pouvait s’aggraver au fil des parties DirectX 12.
 
-**[Télécharger la 2.7.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.7.0)** · [Notes de version](CHANGELOG.fr.md#270) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[Télécharger la 2.8.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.8.0)** · [Notes de version](CHANGELOG.fr.md#280) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore est un mod indépendant et expérimental. Il n'est ni affilié à NVIDIA ni approuvé par NVIDIA.
@@ -49,7 +49,10 @@ Le preset C de DLSS-G gagne une protection affinée contre les artefacts. La mis
 
 | Version | Ce qu’elle apportait |
 | :--- | :--- |
-| **[2.4](CHANGELOG.fr.md#240)** | Placement NR par passe, FXAA/SMAA avec HDR en DirectX et Vulkan, échelle DLSS personnalisée jusqu’à 33 %, choix de la version du mod dans le Hub, et correctif des menus FG du jeu bloqués à X2. |
+| **[2.7](CHANGELOG.fr.md#270)** | Ray Reconstruction Performance en DirectX 12 et Vulkan, protection affinée pour le preset C de DLSS-G, Neural Rendering Pre-SR avec Ray Reconstruction. |
+| **[2.6](CHANGELOG.fr.md#260)** | Premier profil Ray Reconstruction accéléré pour RTX 30, correctif du Neural Rendering DirectX 12 avec ReShade. |
+| **[2.5](CHANGELOG.fr.md#250)** | Mise à l’échelle spatiale MWSR, prise en charge élargie de XeSS et XeFG sous Vulkan, pilotes NVIDIA 621.35, 621.40 et 621.47. |
+| **[2.4](CHANGELOG.fr.md#240)** | Placement NR par passe, FXAA/SMAA avec HDR en DirectX et Vulkan, échelle DLSS personnalisée jusqu’à 33 %, choix de la version du mod dans le Hub, menu en coréen (2.4.2). |
 | **[2.3](CHANGELOG.fr.md#230)** | NR sur l’image finale, vecteurs de mouvement du jeu par défaut, nouvelle Console en jeu, FSR 1 avec HDR. |
 | **[2.2](CHANGELOG.fr.md#220)** | NVIDIA Image Scaling (NIS) pour les jeux sans DLSS, FXAA/SMAA en option, overlay personnalisable, XeFG sur RTX 20. |
 | **[2.1](CHANGELOG.fr.md#210)** | Cadence régulière du jeu pour un XeFG X3–X6 plus fluide, profondeur et mouvement du jeu pour la génération d’images ajoutée en DirectX 11 et Vulkan. |
@@ -64,18 +67,18 @@ Sous Vulkan, testé dans **DOOM: The Dark Ages** sur une RTX 3070 Ti Laptop GPU 
 
 **Ray Reconstruction Performance (expérimental)** est activé par défaut. Choisissez **F (RR2)** dans **Preset du modèle RR** et redémarrez si vous modifiez l’option. Pour utiliser le Ray Reconstruction standard, désactivez l’option dans le jeu ou réglez `rrPerformance` sur `false` à côté de `dlssRrPreset` dans `rtx-encore.jsonc`. RTX Encore migre la valeur précédente de `rrEncore192`.
 
-## 2.0.0 : DLSS, XeSS, Neural Rendering et génération d'images pour les jeux sans DLSS
+## Jeux sans DLSS : reconstruction, Neural Rendering et génération d'images
 
-Beaucoup de jeux n'ont aucun DLSS. RTX Encore 2.0.0 leur apporte **NVIDIA DLSS Super Resolution ou DLAA, Intel XeSS, le Neural Rendering et la génération d'images**, à partir de l'image qu'ils affichent, en **DirectX 11, DirectX 12 et Vulkan**, sans ReShade ni aucun autre outil. Le jeu n'a besoin de rien : ni DLSS, ni vecteurs de mouvement, ni génération d'images à lui.
+Beaucoup de jeux n'ont aucun DLSS. RTX Encore leur apporte **NVIDIA DLSS Super Resolution ou DLAA, Intel XeSS, la mise à l’échelle spatiale, le Neural Rendering et la génération d'images**, à partir de l'image qu'ils affichent, en **DirectX 11, DirectX 12 et Vulkan**, sans ReShade ni aucun autre outil. Le jeu n'a pas besoin de DLSS, de vecteurs de mouvement ni de sa propre génération d'images.
 
 | | |
 | :--- | :--- |
-| 🔍 **Reconstruction** | Un DLAA à la résolution du jeu, ou une résolution de jeu plus basse agrandie jusqu'à celle de l'écran, avec **DLSS** ou **XeSS** (XeSS sur les Tensor Cores NVIDIA en DirectX 12). |
+| 🔍 **Reconstruction** | **DLSS** ou **XeSS**, en DLAA à la résolution du jeu ou agrandi jusqu'à celle de l'écran. Ou un moteur spatial sans runtime DLSS ni Intel : **MWSR Performance**, **MWSR Quality**, **SGSR v1** (SDR uniquement), **NIS** ou **FSR 1**, avec SMAA ou FXAA en option. |
 | ✨ **Neural Rendering** | Le NR de NVIDIA sur l'image affichée, avec tous les réglages NR de RTX Encore. |
 | 🎞️ **Génération d'images** | **DLSS Frame Generation** X2 à X6 en DirectX 11, DirectX 12 et Vulkan ; **Intel XeFG** jusqu'à X6 en DirectX 12 (Tensor Cores), Vulkan (HDR10 compris) et DirectX 11. Changez le multiplicateur en jouant. |
-| 🧭 **Estimation du mouvement** | L'estimation propre à RTX Encore, sur la carte graphique, ou la méthode shader de vort_Motion, ou NVIDIA Optical Flow. |
+| 🧭 **Estimation du mouvement** | Les vecteurs du jeu quand Encore peut les capturer, sinon l'estimation de RTX Encore, la méthode shader de vort_Motion ou NVIDIA Optical Flow. **Flow Scale** réduit la résolution de l'estimation pour économiser du temps GPU. |
 
-Appuyez sur **Inser**, puis choisissez le **Moteur** dans Reconstruction et Génération d’images : **Aucun**, **DLSS / XeSS** ou **DLSS-FG / XeFG** selon la fonction. Les intégrations natives conservent **Jeu**. [Installation, prérequis et limites](docs/GAMES-WITHOUT-DLSS.fr.md).
+Appuyez sur **Inser**, puis choisissez le **Moteur** dans Reconstruction et Génération d’images. Les intégrations natives conservent **Jeu**. [Installation, prérequis et limites](docs/GAMES-WITHOUT-DLSS.fr.md).
 
 | 🎞️ **[Génération d’images](docs/FRAME-GENERATION.fr.md)** | 🌀 **[Smooth Motion](docs/SMOOTH-MOTION.fr.md)** | ✨ **[Neural Rendering](docs/NEURAL-RENDERING.fr.md)** | 🎮 **[Jeux sans DLSS](docs/GAMES-WITHOUT-DLSS.fr.md)** |
 | :--- | :--- | :--- | :--- |
@@ -100,19 +103,20 @@ XeSS, XeFG et l’adaptateur XeFG natif → DLSS FG sont expérimentaux et exige
 | 🔆 | **[Netteté à chaud](docs/SUPER-RESOLUTION.fr.md)** | Off / Game / Custom, après reconstruction et NR. Custom de 0 à 100 %, défaut 30 % ; rendu et fonctionnement Vulkan encore à valider. |
 | 🎞️ | **[Génération d'images X2 à X6](docs/FRAME-GENERATION.fr.md)** | DLSS Multi Frame Generation sur RTX 20, 30 et 40, dans les jeux à génération DLSS ou Intel native compatible. Multiplicateur fixe, mode Dynamique avec une fréquence cible, ou choix laissé au jeu. |
 | 🛡️ | **Images générées plus propres** | Protection contre les déchirures sur la géométrie fine (grillages, câbles, feuillages) et contre les défauts dans les ombres en mouvement ; interface et texte nets. |
-| ⚡ | **Génération d'images plus légère** | Une option de performance qui réduit le coût GPU de chaque image générée sans changer l'image. Poussée encore plus loin dans la 1.6.0 : sur RTX 4090, une image générée coûte 34 % de temps GPU de moins qu'option désactivée en 1080p X2, 16 % en 1080p X6. |
-| 🌀 | **[Smooth Motion sur RTX 20 / 30](docs/SMOOTH-MOTION.fr.md)** | L'interpolation d'images du pilote NVIDIA, y compris sans DLSS : DirectX 11, DirectX 12 et Vulkan sur RTX 30 ; prise en charge **expérimentale sur RTX 20**, en DirectX 12 avec le pilote 621.01 et les variantes V1 / V2. Désactivé par défaut. |
-| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.fr.md)** | NR sur RTX 20, 30 et 40, avec les options de performance Ampere développées par RTX Encore : traitement optimisé, précision Fast, résolution NR indépendante. Une à quatre passes, un style pour chacune, prise en charge du HDR. Expérimental, désactivé par défaut. |
-| 🎮 | **[Jeux sans DLSS](docs/GAMES-WITHOUT-DLSS.fr.md)** | Reconstruction DLSS ou XeSS (DLAA ou jusqu’à la résolution de l’écran), Neural Rendering et génération d’images (DLSS Frame Generation ou Intel XeFG, X2 à X6) dans les jeux DirectX 11, DirectX 12 et Vulkan qui n’ont pas de DLSS, à partir de l’image qu’ils affichent, avec l’estimation du mouvement propre à RTX Encore. Nouveau dans la 2.0.0. Expérimental, désactivé par défaut. |
-| ⚡ | **[XeSS et XeFG sur les Tensor Cores NVIDIA](docs/INTEL-ENGINES.fr.md)** | Deux options expérimentales indépendantes pour XeSS et XeFG. DirectX 12, avec des chemins DirectX 11/Vulkan supplémentaires depuis la 2.1.0 ; XeFG admet aussi les RTX 20 depuis la 2.2.0. Désactivées par défaut ; le badge **Tensor Cores** indique un chemin actif. Disponibilité et validation en jeu varient selon le chemin et le GPU. |
-| 🎛️ | **[Menu et overlay intégrés](docs/MENU-AND-OVERLAY.fr.md)** | Appuyez sur **Inser** dans le jeu : tous les réglages, l'état de chaque fonction, et un overlay avec la fréquence d'images, le multiplicateur, la régularité des images, le GPU et la VRAM. DirectX 11, DirectX 12 et Vulkan. En onze langues depuis la 2.0.0. |
+| ⚡ | **Génération d'images plus légère** | Une option de performance qui réduit le coût GPU de chaque image générée sans changer l'image : sur RTX 4090, 34 % de temps GPU en moins par image générée en 1080p X2 et 16 % en 1080p X6. **Flow Scale** réduit aussi le coût de l'estimation du mouvement pour la génération ajoutée, avec moins de précision aux valeurs basses. |
+| 🌀 | **[Smooth Motion](docs/SMOOTH-MOTION.fr.md)** | L'interpolation d'images du pilote NVIDIA, y compris sans DLSS : DirectX 11, DirectX 12 et Vulkan sur RTX 30, **expérimental sur RTX 20** en DirectX 12, avec des [versions précises du pilote](docs/SMOOTH-MOTION.fr.md). Cadencement Low Latency facultatif en DirectX 12 (expérimental). Désactivé par défaut. |
+| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.fr.md)** | NR sur RTX 20, 30 et 40, avant ou après la Super Resolution, ou sur l’image finale. Une à quatre passes avec leur style et leur placement, résolution NR indépendante du DLSS, prise en charge du HDR. Expérimental, désactivé par défaut. |
+| 💡 | **[Ray Reconstruction Performance](#ray-reconstruction-performance)** | Un Ray Reconstruction plus rapide sur RTX 30 avec le preset F et un runtime compatible, en DirectX 12 et Vulkan. Expérimental, actif par défaut. |
+| 🎮 | **[Jeux sans DLSS](docs/GAMES-WITHOUT-DLSS.fr.md)** | DLSS, XeSS ou mise à l’échelle spatiale, Neural Rendering et génération d’images (DLSS Frame Generation ou Intel XeFG, X2 à X6) à partir de l’image affichée, en DirectX 11, DirectX 12 et Vulkan. Expérimental, désactivé par défaut. |
+| ⚡ | **[XeSS et XeFG sur les Tensor Cores NVIDIA](docs/INTEL-ENGINES.fr.md)** | Deux options expérimentales séparées pour XeSS et XeFG, y compris dans les jeux DirectX 12 qui intègrent un XeSS compatible. Désactivées par défaut ; le badge **Tensor Cores** indique un chemin actif. Disponibilité et validation en jeu varient selon le chemin, le pilote et le GPU. |
+| 🎛️ | **[Menu et overlay intégrés](docs/MENU-AND-OVERLAY.fr.md)** | Appuyez sur **Inser** dans le jeu : tous les réglages, l'état de chaque fonction, et un overlay avec la fréquence d'images, le multiplicateur, la régularité des images, le GPU et la VRAM. DirectX 11, DirectX 12 et Vulkan, en douze langues. |
 | 🚀 | **[Fast super resolution sur RTX 30](docs/SUPER-RESOLUTION.fr.md)** | Un DLSS Super Resolution plus rapide pour RTX 30 dans les jeux DirectX 12 avec le preset M ou L : environ 16 à 20 % de temps GPU en moins par image upscalée sur le système mesuré, pour une image très proche de l'originale. Désactivée par défaut. |
 | 🔍 | **Résolution de rendu DLSS** | Choisissez DLAA, Ultra (75 %), Qualité, Équilibré, Performance, Ultra Performance ou une échelle personnalisée dans les jeux qui utilisent déjà DLSS. |
 | 🧩 | **Un seul fichier universel** | `rtx-encore.dll` prend le nom que le jeu charge (`version.dll`, `dinput8.dll`, `winmm.dll`, `dxgi.dll` et quinze autres) ou s'installe comme plugin `.asi`. |
 
 ## Neural Rendering pensé pour Ampere
 
-RTX Encore propose un traitement NVIDIA NR optimisé, une précision Fast optionnelle et une résolution NR indépendante du DLSS. Une à quatre passes et les réglages de rendu par passe restent disponibles. [Voir les réglages et mesures](docs/NEURAL-RENDERING.fr.md).
+RTX Encore optimise le traitement NR de NVIDIA et utilise la précision Fast par défaut sur RTX 20 et RTX 30, avec de petites différences d’image ; choisissez Exact pour le rendu d’origine. La résolution NR est indépendante du DLSS et chacune des une à quatre passes garde ses réglages de rendu. [Voir les réglages et mesures](docs/NEURAL-RENDERING.fr.md).
 
 ## Matériel pris en charge
 
@@ -120,7 +124,7 @@ RTX Encore propose un traitement NVIDIA NR optimisé, une précision Fast option
 | :--- | :---: | :---: | :---: |
 | RTX 40 | ✅ | fourni par NVIDIA | ✅ |
 | RTX 30 | ✅ | ✅ | ✅ |
-| RTX 20 | 🧪 expérimental | 🧪 expérimental (DirectX 12, pilote 621.01) | 🧪 expérimental |
+| RTX 20 | 🧪 expérimental | 🧪 expérimental ([DirectX 12, pilotes listés](docs/SMOOTH-MOTION.fr.md#rtx-20)) | 🧪 expérimental |
 
 RTX Encore est fait pour les RTX 20, 30 et 40 ; les RTX 50 tiennent la génération d'images et Smooth Motion de
 NVIDIA. Détails, API graphiques, pilotes et notes par jeu : **[Compatibilité](docs/COMPATIBILITY.fr.md)**.
@@ -138,7 +142,7 @@ de le tenir à jour avec les fichiers NVIDIA qui vont avec.
 | ↩️ | **Un retour arrière.** Chaque fichier remplacé est sauvegardé d'abord, et **Restaurer le jeu** remet le jeu comme il était. |
 | 🎚️ | **Des réglages expliqués.** Un formulaire pour le fichier de réglages, où ce qui n'a pas d'effet sur votre carte est grisé. |
 | 🩺 | **Une première vérification.** **Lancer et vérifier** observe la première minute du jeu et dit si le mod s'est chargé. |
-| 👥 | **Des profils de la communauté.** Des réglages par jeu partagés par d'autres joueurs, classés pour votre machine, à importer avec un retour arrière, ou à partager. Nouveaux depuis le Hub 1.0.0-rc.2, et expérimentaux. |
+| 👥 | **Des profils de la communauté.** Des réglages par jeu partagés par d'autres joueurs, classés pour votre machine, à importer avec un retour arrière, ou à partager. Expérimentaux. |
 
 Téléchargez le Hub stable depuis **[ses publications](https://github.com/SilyNoMeta/rtx-encore-hub/releases)**, en installateur ou ZIP portable. L’installation manuelle, ci-dessous, reste disponible.
 

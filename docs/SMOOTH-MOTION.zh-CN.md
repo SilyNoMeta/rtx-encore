@@ -36,6 +36,10 @@ Smooth Motion 是 NVIDIA 驱动的插帧功能：在 DirectX 11、DirectX 12 和
 
 FPS 计数器按 **2 倍**估算 Smooth Motion 输出，并显示 `2x sm`（例如 `148/74 fps 2x sm`）。这是估算值，并非对实际显示插值帧的测量。
 
+## Low Latency（实验性）
+
+从 2.8.0 起，**Smooth Motion Low Latency**（`smoothMotionLowLatency`，默认关闭）可拉开 DirectX 12 成对帧的间隔，而不延迟第一帧。需重启游戏。
+
 ## RTX 20
 
 RTX 20 需要 **NVIDIA 621.01 / 621.14 / 621.24 / 621.35 / 621.40 / 621.47** 驱动和 **DirectX 12** 游戏。从 1.5.1 起，RTX 20 始终使用

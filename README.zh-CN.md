@@ -12,8 +12,8 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 自带游戏内菜单，RTX Encore Hub 负责安装模组及所需运行库。
 
-[![最新版本](https://img.shields.io/github/v/release/SilyNoMeta/rtx-encore?include_prereleases&style=for-the-badge&label=Latest&color=76b900)](https://github.com/SilyNoMeta/rtx-encore/releases)
-[![下载量](https://img.shields.io/github/downloads/SilyNoMeta/rtx-encore/total?style=for-the-badge&color=2f81f7)](https://github.com/SilyNoMeta/rtx-encore/releases)
+[![最新版本](assets/badge-version.zh-CN.svg)](https://github.com/SilyNoMeta/rtx-encore/releases/latest)
+[![下载量](assets/badge-downloads.zh-CN.svg)](https://github.com/SilyNoMeta/rtx-encore/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-db61a2?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/SilyNoMeta)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white)](https://ko-fi.com/silynometa)
 [![加入 Discord](https://img.shields.io/badge/%E5%8A%A0%E5%85%A5_Discord-454FC4?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/Zwmq4Xc2Br)
@@ -34,11 +34,11 @@ Smooth Motion 和 Neural Rendering——现在也适用于没有 DLSS 的游戏�
 
 </div>
 
-## 最新版本 2.7.0
+## 最新版本 2.8.0
 
-DLSS-G 预设 C 新增精细伪影保护。此版本还改善了 ReShade 下的 Neural Rendering，并修复了《迈尔斯·莫拉莱斯》的 XeFG。
+新增 Flow Scale，可降低附加帧生成的 GPU 开销，并新增两种空间缩放引擎。此版本还修复了启动卡死，以及 DirectX 12 游戏过程中可能逐渐加重的性能下降。
 
-**[下载 2.7.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.7.0)** · [版本说明](CHANGELOG.zh-CN.md#270) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
+**[下载 2.8.0](https://github.com/SilyNoMeta/rtx-encore/releases/tag/v2.8.0)** · [版本说明](CHANGELOG.zh-CN.md#280) · [Hub](https://github.com/SilyNoMeta/rtx-encore-hub/releases/latest)
 
 > [!IMPORTANT]
 > RTX Encore 是一个独立的实验性模组，与 NVIDIA 没有关联，也未获得 NVIDIA 的认可。
@@ -49,7 +49,10 @@ DLSS-G 预设 C 新增精细伪影保护。此版本还改善了 ReShade 下的 
 
 | 版本 | 主要内容 |
 | :--- | :--- |
-| **[2.4](CHANGELOG.zh-CN.md#240)** | 逐遍 NR 位置、DirectX 与 Vulkan 下支持 HDR 的 FXAA/SMAA、最低 33% 的自定义 DLSS 比例、Hub 中的模组版本选择，以及游戏 FG 菜单停留在 X2 的修复。 |
+| **[2.7](CHANGELOG.zh-CN.md#270)** | DirectX 12 和 Vulkan 上的 Ray Reconstruction Performance、DLSS-G 预设 C 的精细保护、可与光线重建配合的 Pre-SR Neural Rendering。 |
+| **[2.6](CHANGELOG.zh-CN.md#260)** | 首个面向 RTX 30 的光线重建加速配置，修复 ReShade 下的 DirectX 12 Neural Rendering。 |
+| **[2.5](CHANGELOG.zh-CN.md#250)** | MWSR 空间缩放、更广泛的 Vulkan XeSS 和 XeFG 支持、NVIDIA 621.35、621.40 和 621.47 驱动。 |
+| **[2.4](CHANGELOG.zh-CN.md#240)** | 逐遍 NR 位置、DirectX 与 Vulkan 下支持 HDR 的 FXAA/SMAA、最低 33% 的自定义 DLSS 比例、Hub 中的模组版本选择、韩语菜单（2.4.2）。 |
 | **[2.3](CHANGELOG.zh-CN.md#230)** | 最终图像 Neural Rendering、默认使用游戏运动矢量、全新游戏内控制台、支持 HDR 的 FSR 1。 |
 | **[2.2](CHANGELOG.zh-CN.md#220)** | 面向无 DLSS 游戏的 NVIDIA Image Scaling（NIS）、可选 FXAA/SMAA、可自定义叠加层、RTX 20 上的 XeFG。 |
 | **[2.1](CHANGELOG.zh-CN.md#210)** | 稳定游戏帧节奏让 XeFG X3–X6 更流畅，DirectX 11 和 Vulkan 中的附加帧生成可使用游戏自身的深度与运动数据。 |
@@ -64,18 +67,18 @@ Vulkan 路径已在 RTX 3070 Ti 笔记本电脑 GPU 上的**《毁灭战士：�
 
 **Ray Reconstruction Performance（实验性）**默认开启。将 **RR 模型预设**设为 **F (RR2)**。更改 Performance 开关后请重启游戏。若要使用标准 Ray Reconstruction，可在菜单中关闭该选项，或将 `rtx-encore.jsonc` 中 `dlssRrPreset` 旁的 `rrPerformance` 设为 `false`。RTX Encore 会迁移此前的 `rrEncore192` 值。
 
-## 2.0.0：为没有 DLSS 的游戏带来 DLSS、XeSS、Neural Rendering 和帧生成
+## 没有 DLSS 的游戏：超分辨率、Neural Rendering 和帧生成
 
-很多游戏完全没有 DLSS。RTX Encore 2.0.0 基于游戏显示的画面，在 **DirectX 11、DirectX 12 和 Vulkan** 中为它们带来 **NVIDIA DLSS Super Resolution 或 DLAA、Intel XeSS、Neural Rendering 和帧生成**，无需 ReShade 或任何其他工具。游戏本身不需要任何东西：不需要 DLSS，不需要运动向量，也不需要自己的帧生成。
+很多游戏完全没有 DLSS。RTX Encore 基于游戏显示的画面，在 **DirectX 11、DirectX 12 和 Vulkan** 中为它们带来 **NVIDIA DLSS Super Resolution 或 DLAA、Intel XeSS、空间缩放、Neural Rendering 和帧生成**，无需 ReShade 或任何其他工具。游戏本身不需要 DLSS、运动矢量或自己的帧生成。
 
 | | |
 | :--- | :--- |
-| 🔍 **超分辨率** | 游戏分辨率下的 DLAA，或把较低的游戏分辨率放大到屏幕分辨率，可用 **DLSS** 或 **XeSS**（DirectX 12 中 XeSS 可运行在 NVIDIA Tensor Cores 上）。 |
+| 🔍 **超分辨率** | **DLSS** 或 **XeSS**：以游戏分辨率运行 DLAA，或放大到屏幕分辨率。也可使用无需 DLSS 或 Intel 运行库的空间缩放引擎：**MWSR Performance**、**MWSR Quality**、**SGSR v1**（仅支持 SDR）、**NIS** 或 **FSR 1**，并可选 SMAA 或 FXAA。 |
 | ✨ **Neural Rendering** | 对显示的画面运行 NVIDIA 的 NR，RTX Encore 的所有 NR 控件均可使用。 |
 | 🎞️ **帧生成** | **DLSS 帧生成** X2 至 X6（DirectX 11、DirectX 12 和 Vulkan）；**Intel XeFG** 最高 X6（DirectX 12 可用 Tensor Cores，Vulkan 支持 HDR10，以及 DirectX 11）。倍率可在游玩中更改。 |
-| 🧭 **运动估计** | RTX Encore 自己的估计，在显卡上运行，或 vort_Motion 的着色器方法，或 NVIDIA Optical Flow。 |
+| 🧭 **运动估计** | 能捕获时使用游戏自身的运动矢量，否则使用 RTX Encore 的估计、vort_Motion 的着色器方法或 NVIDIA Optical Flow。**Flow Scale** 可降低估计分辨率以节省 GPU 时间。 |
 
-按 **Insert**，在超分辨率和帧生成中选择**引擎**：根据功能选择**无**、**DLSS / XeSS** 或 **DLSS-FG / XeFG**。原生集成保留**游戏**选项。[设置、要求与限制](docs/GAMES-WITHOUT-DLSS.zh-CN.md)。
+按 **Insert**，在超分辨率和帧生成中选择**引擎**。原生集成保留**游戏**选项。[设置、要求与限制](docs/GAMES-WITHOUT-DLSS.zh-CN.md)。
 
 | 🎞️ **[帧生成](docs/FRAME-GENERATION.zh-CN.md)** | 🌀 **[Smooth Motion](docs/SMOOTH-MOTION.zh-CN.md)** | ✨ **[Neural Rendering](docs/NEURAL-RENDERING.zh-CN.md)** | 🎮 **[没有 DLSS 的游戏](docs/GAMES-WITHOUT-DLSS.zh-CN.md)** |
 | :--- | :--- | :--- | :--- |
@@ -100,19 +103,20 @@ XeSS、XeFG 和原生 XeFG → DLSS FG 适配器仍属实验功能，需要兼�
 | 🔆 | **[实时锐化](docs/SUPER-RESOLUTION.zh-CN.md)** | Off / Game / Custom，在重建及 NR 之后执行。Custom 为 0–100%，默认 30%；画质与 Vulkan 运行仍待验证。 |
 | 🎞️ | **[X2 至 X6 帧生成](docs/FRAME-GENERATION.zh-CN.md)** | 在自带 DLSS 帧生成的游戏中，为 RTX 20、30 和 40 提供 DLSS 多帧生成。可选固定倍率、带目标帧率的动态模式，或交给游戏决定。 |
 | 🛡️ | **更干净的生成帧** | 防止细小几何体（栅栏、电线、植被）撕裂，减少移动阴影中的瑕疵；界面和文字保持清晰。 |
-| ⚡ | **更轻量的帧生成** | 一个性能选项，在不改变画面的前提下降低每个生成帧的 GPU 开销。1.6.0 中进一步提升：在 RTX 4090 上，1080p X2 下每个生成帧的 GPU 时间比关闭该选项少 34%，1080p X6 下少 16%。 |
-| 🌀 | **[RTX 20 / 30 上的 Smooth Motion](docs/SMOOTH-MOTION.zh-CN.md)** | NVIDIA 驱动的插帧功能，也适用于没有 DLSS 的游戏：RTX 30 支持 DirectX 11、DirectX 12 和 Vulkan；**RTX 20 为实验性支持**，限 DirectX 12、621.01 驱动，可选 V1 / V2。默认关闭。 |
-| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.zh-CN.md)** | 在 RTX 20、30 和 40 上运行 NR，并提供 RTX Encore 自行开发的 Ampere 性能选项：优化处理、Fast 精度、独立的 NR 分辨率。支持一至四遍处理、每遍独立风格以及 HDR。实验性功能，默认关闭。 |
-| 🎮 | **[没有 DLSS 的游戏](docs/GAMES-WITHOUT-DLSS.zh-CN.md)** | 在没有 DLSS 的 DirectX 11、DirectX 12 和 Vulkan 游戏中，基于游戏显示的画面运行 DLSS 或 XeSS 超分辨率（DLAA 或放大到屏幕分辨率）、Neural Rendering 和帧生成（DLSS 帧生成或 Intel XeFG，X2 至 X6），使用 RTX Encore 自己的运动估计。2.0.0 新增。实验性功能，默认关闭。 |
-| ⚡ | **[使用 NVIDIA Tensor Cores 的 XeSS 与 XeFG](docs/INTEL-ENGINES.zh-CN.md)** | XeSS 重建与 XeFG 帧生成分别提供实验性选项。支持 DirectX 12；自 2.1.0 起还有额外的 DirectX 11/Vulkan 路径，2.2.0 起 XeFG 也准入 RTX 20。默认关闭；实际运行时显示 **Tensor Cores** 标记。可用性与游戏内验证范围因路径和 GPU 而异。 |
-| 🎛️ | **[内置菜单和叠加层](docs/MENU-AND-OVERLAY.zh-CN.md)** | 在游戏中按 **Insert**：所有设置、每项功能的状态，以及显示帧率、倍率、帧时间稳定性、GPU 和显存的叠加层。支持 DirectX 11、DirectX 12 和 Vulkan。自 2.0.0 起支持十一种语言。 |
+| ⚡ | **更轻量的帧生成** | 一个性能选项，在不改变画面的前提下降低每个生成帧的 GPU 开销：在 RTX 4090 上，每个生成帧的 GPU 时间在 1080p X2 下减少 34%，1080p X6 下减少 16%。**Flow Scale** 还可降低附加帧生成的运动估计开销，但较低的值会降低精度。 |
+| 🌀 | **[Smooth Motion](docs/SMOOTH-MOTION.zh-CN.md)** | NVIDIA 驱动的插帧功能，也适用于没有 DLSS 的游戏：RTX 30 支持 DirectX 11、DirectX 12 和 Vulkan，**RTX 20 为实验性支持**（DirectX 12），需要[指定的驱动版本](docs/SMOOTH-MOTION.zh-CN.md)。DirectX 12 可选 Low Latency 帧节奏（实验性）。默认关闭。 |
+| ✨ | **[Neural Rendering](docs/NEURAL-RENDERING.zh-CN.md)** | 在 RTX 20、30 和 40 上运行 NR，可置于超分辨率之前、之后或最终画面。支持一至四遍处理，每遍有独立的风格和位置，NR 分辨率独立于 DLSS，并支持 HDR。实验性功能，默认关闭。 |
+| 💡 | **[Ray Reconstruction Performance](#ray-reconstruction-performance)** | 在 RTX 30 上使用预设 F 和已验证的运行库时，以更快的方式运行光线重建，支持 DirectX 12 和 Vulkan。实验性功能，默认开启。 |
+| 🎮 | **[没有 DLSS 的游戏](docs/GAMES-WITHOUT-DLSS.zh-CN.md)** | 在 DirectX 11、DirectX 12 和 Vulkan 中，基于显示的画面运行 DLSS、XeSS 或空间缩放、Neural Rendering 和帧生成（DLSS 帧生成或 Intel XeFG，X2 至 X6）。实验性功能，默认关闭。 |
+| ⚡ | **[使用 NVIDIA Tensor Cores 的 XeSS 与 XeFG](docs/INTEL-ENGINES.zh-CN.md)** | XeSS 重建与 XeFG 帧生成各有独立的实验性选项，也适用于自带兼容 XeSS 的 DirectX 12 游戏。默认关闭；实际运行时显示 **Tensor Cores** 标记。可用性与游戏内验证范围因路径、驱动和 GPU 而异。 |
+| 🎛️ | **[内置菜单和叠加层](docs/MENU-AND-OVERLAY.zh-CN.md)** | 在游戏中按 **Insert**：所有设置、每项功能的状态，以及显示帧率、倍率、帧时间稳定性、GPU 和显存的叠加层。支持 DirectX 11、DirectX 12 和 Vulkan，提供十二种语言。 |
 | 🚀 | **[RTX 30 上的 Fast super resolution](docs/SUPER-RESOLUTION.zh-CN.md)** | 为 RTX 30 在预设为 M 或 L 的 DirectX 12 游戏中提供更快的 DLSS 超分辨率：在测量的系统上每个放大帧约减少 16% 至 20% 的 GPU 时间，画面与原版非常接近。默认关闭。 |
 | 🔍 | **DLSS 渲染分辨率** | 在已使用 DLSS 的游戏中选择 DLAA、Ultra（75%）、质量、平衡、性能、超级性能或自定义比例。 |
 | 🧩 | **一个通用文件** | `rtx-encore.dll` 可改成游戏会加载的文件名（`version.dll`、`dinput8.dll`、`winmm.dll`、`dxgi.dll` 以及另外十五个），也可作为 `.asi` 插件运行。 |
 
 ## 面向 Ampere 优化的 Neural Rendering
 
-RTX Encore 提供优化的 NVIDIA NR 处理、可选 Fast 精度和独立于 DLSS 的 NR 分辨率。仍支持一至四遍处理及逐遍画面设置。[查看设置和测量结果](docs/NEURAL-RENDERING.zh-CN.md)。
+RTX Encore 优化了 NVIDIA NR 处理，并在 RTX 20 和 RTX 30 上默认使用 Fast 精度，画面有轻微差异；选择 Exact 可获得原始输出。NR 分辨率独立于 DLSS，一至四遍处理各有独立的画面设置。[查看设置和测量结果](docs/NEURAL-RENDERING.zh-CN.md)。
 
 ## 支持的硬件
 
@@ -120,7 +124,7 @@ RTX Encore 提供优化的 NVIDIA NR 处理、可选 Fast 精度和独立于 DLS
 | :--- | :---: | :---: | :---: |
 | RTX 40 | ✅ | 由 NVIDIA 提供 | ✅ |
 | RTX 30 | ✅ | ✅ | ✅ |
-| RTX 20 | 🧪 实验性 | 🧪 实验性（DirectX 12、621.01 驱动） | 🧪 实验性 |
+| RTX 20 | 🧪 实验性 | 🧪 实验性（[DirectX 12，限所列驱动](docs/SMOOTH-MOTION.zh-CN.md#rtx-20)） | 🧪 实验性 |
 
 RTX Encore 面向 RTX 20、30 和 40；RTX 50 显卡的帧生成和 Smooth Motion 由 NVIDIA 提供。
 详细信息、图形 API、驱动和游戏说明见 **[兼容性](docs/COMPATIBILITY.zh-CN.md)**。
@@ -137,7 +141,7 @@ RTX Encore 面向 RTX 20、30 和 40；RTX 50 显卡的帧生成和 Smooth Motio
 | ↩️ | **可以回退。** 每个被替换的文件都会先备份，**还原游戏**会把游戏恢复原状。 |
 | 🎚️ | **带说明的设置。** 用表单编辑设置文件，对你的显卡无效的设置会变灰。 |
 | 🩺 | **首次检查。** **启动并验证**会观察游戏的第一分钟，并说明模组是否已加载。 |
-| 👥 | **社区配置。** 其他玩家分享的各游戏设置，按你的机器排序，可导入并可回退，也可以分享你自己的设置。自 Hub 1.0.0-rc.2 起提供，仍是实验性的。 |
+| 👥 | **社区配置。** 其他玩家分享的各游戏设置，按你的机器排序，可导入并可回退，也可以分享你自己的设置。实验性功能。 |
 
 请从**[发布页面](https://github.com/SilyNoMeta/rtx-encore-hub/releases)**下载稳定版 Hub，可选择安装程序或便携 ZIP。下面的手动安装方式仍然可用。
 

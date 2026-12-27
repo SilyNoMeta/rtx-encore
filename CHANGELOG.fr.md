@@ -2,6 +2,25 @@
 
 *[English](CHANGELOG.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.8.0
+
+- **Flow Scale.** Règle la résolution d’estimation du mouvement pour la génération d’images ajoutée, de 33 à 100 %. En 4K sur RTX 4090, l’estimation et la préparation des vecteurs prennent 0,39 ms à 50 %, contre 0,88 ms à 100 %. Une valeur basse réduit la précision.
+- **Nouveaux moteurs spatiaux.** Ajoute MWSR Quality et Snapdragon GSR v1 (SDR uniquement). L’option MWSR existante s’appelle désormais MWSR Performance.
+- **XeSS natif avec Tensor Cores (expérimental).** L’accélération Tensor peut aussi s’appliquer aux jeux DirectX 12 qui intègrent une version compatible de XeSS.
+- **Smooth Motion Low Latency (expérimental).** Cadencement DirectX 12 facultatif qui espace les paires d’images sans retarder la première. Désactivé par défaut.
+- **Réglages par défaut du Neural Rendering.** Les nouvelles configurations utilisent le mode Image finale, qui traite aussi le HUD déjà affiché, et la précision Fast sur RTX 20 et RTX 30, avec de petites différences d’image. Les réglages enregistrés sont conservés. Choisissez Post-SR et Exact pour retrouver les anciens réglages par défaut.
+- **Performances DirectX 12 dans la durée.** Corrige un ralentissement qui pouvait s’aggraver au fil de la partie avec les runtimes DirectX 12 récents.
+- **Préchauffage DLSS-G plus court.** Réduit les blocages d’environ 50 à 100 ms à l’arrivée dans le monde du jeu avec une version compatible de Streamline. Actif par défaut, désactivable dans le menu.
+- **Blocage au démarrage.** Corrige un cas où le jeu pouvait rester figé au lancement pendant le chargement de RTX Encore.
+- **Compatibilité avec d’autres mods.** XeFG et le Neural Rendering peuvent rester actifs quand un autre mod intercepte les mêmes appels DirectX 12.
+- **Neural Rendering sous DirectX 12.** Le Neural Rendering continue de fonctionner quand deux listes de commandes se chevauchent pendant un rendu multipasse.
+- **NVIDIA 617.42.** Rétablit l’accélération Tensor expérimentale de XeSS et XeFG avec ce pilote.
+- **Menu avec la génération d’images.** Avec DLSS Frame Generation par Streamline sous DirectX 12, les images générées ne déforment plus le menu. Celui-ci indique aussi la reconstruction réellement active.
+- **Fluidifier X3 / X4.** Le choix automatique est désormais conservé d’une session à l’autre : la demande de redémarrage ne revient plus à chaque lancement.
+- **Outils de capture graphique.** Corrige un crash au lancement d’une capture Nsight avec DLSS Frame Generation. PIX et RenderDoc sont aussi reconnus, mais n’ont pas été testés en jeu.
+
+Le mainteneur a testé Flow Scale en jeu. Les autres changements n’ont pas tous été testés en jeu et les résultats peuvent varier selon le jeu, le pilote et les mods installés.
+
 ## 2.7.0
 
 - **Ray Reconstruction Performance.** L’ancien Encore 192 est actif par défaut avec le preset RR F et un runtime compatible sur RTX 30. Prise en charge de DirectX 12 (The Witcher 3) et de Vulkan (DOOM: The Dark Ages). Dans DOOM, l’optimisation est restée active lors du passage de 1280 × 720 à 1600 × 900 et au retour à 1280 × 720 sans redémarrage. Les réglages existants sont migrés. Le Neural Rendering Pre-SR reste prioritaire lorsqu’il peut traiter l’image.

@@ -2,6 +2,25 @@
 
 *[English](CHANGELOG.md) · [Français](CHANGELOG.fr.md)*
 
+## 2.8.0
+
+- **Flow Scale。** 设置附加帧生成的运动估计分辨率，范围为 33% 至 100%。在 RTX 4090 的 4K 测试中，运动估计与矢量准备在 50% 时耗时 0.39 毫秒，100% 时为 0.88 毫秒。较低的值会降低精度。
+- **新的空间缩放引擎。** 新增 MWSR Quality 和 Snapdragon GSR v1（仅支持 SDR）。原有的 MWSR 选项现名为 MWSR Performance。
+- **原生 XeSS 的 Tensor Core 加速（实验性）。** 对于自带兼容 XeSS 版本的 DirectX 12 游戏，也可使用 Tensor 加速。
+- **Smooth Motion Low Latency（实验性）。** 可选的 DirectX 12 帧节奏控制，在不延迟第一帧的情况下拉开成对帧的间隔。默认关闭。
+- **Neural Rendering 默认设置。** 新配置默认使用最终画面模式（也会处理已绘制的 HUD），RTX 20 和 RTX 30 默认使用 Fast 精度，画面有轻微差异。已保存的设置会保留。选择 Post-SR 和 Exact 可恢复之前的默认设置。
+- **DirectX 12 长时间运行性能。** 修复在较新的 DirectX 12 运行库上，游戏过程中可能逐渐加重的性能下降。
+- **缩短 DLSS-G 预热等待。** 在受支持的 Streamline 版本上，减少进入游戏世界时约 50 至 100 毫秒的卡顿。默认开启，可在菜单中关闭。
+- **启动卡死。** 修复 RTX Encore 加载期间游戏可能在启动时卡死的问题。
+- **与其他模组的兼容性。** 其他模组拦截相同的 DirectX 12 调用时，XeFG 和 Neural Rendering 仍可保持启用。
+- **DirectX 12 神经渲染。** 多遍渲染中两条命令列表重叠时，Neural Rendering 仍可继续工作。
+- **NVIDIA 617.42。** 在此驱动上恢复 XeSS 和 XeFG 的实验性 Tensor 加速。
+- **帧生成时的菜单。** 在 DirectX 12 中通过 Streamline 使用 DLSS 帧生成时，生成帧不再使菜单变形。菜单还会显示实际运行的重建方式。
+- **平滑 X3 / X4。** 自动选择的结果现在会在各次游戏之间保留，不再每次启动都提示重启。
+- **图形捕获工具。** 修复使用 DLSS 帧生成时启动 Nsight 捕获导致的崩溃。PIX 和 RenderDoc 也可被识别，但尚未在游戏中测试。
+
+维护者已在游戏中测试 Flow Scale。其他改动并未全部在游戏中测试，实际效果可能因游戏、驱动和已安装的模组而异。
+
 ## 2.7.0
 
 - **Ray Reconstruction Performance。** 原 Encore 192。在 RTX 30 上使用 RR 预设 F 和已验证的运行库时默认开启。支持 DirectX 12（《巫师 3》）和 Vulkan（《毁灭战士：黑暗时代》）。在《毁灭战士：黑暗时代》中，从 1280 × 720 切换到 1600 × 900 再切回时，优化始终有效。现有设置会自动迁移。Pre-SR Neural Rendering 能处理当前帧时优先使用。

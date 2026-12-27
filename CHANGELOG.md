@@ -2,6 +2,25 @@
 
 *[Français](CHANGELOG.fr.md) · [中文](CHANGELOG.zh-CN.md)*
 
+## 2.8.0
+
+- **Flow Scale.** Sets the motion estimation resolution for added frame generation, from 33 to 100%. At 4K on an RTX 4090, estimation and vector preparation take 0.39 ms at 50% instead of 0.88 ms at 100%. Lower values reduce precision.
+- **New spatial upscalers.** Adds MWSR Quality and Snapdragon GSR v1 (SDR only). The existing MWSR option is now named MWSR Performance.
+- **Native XeSS with Tensor Cores (experimental).** Tensor acceleration can also apply to DirectX 12 games that ship a compatible XeSS version.
+- **Smooth Motion Low Latency (experimental).** Optional DirectX 12 pacing that spaces paired frames without delaying the first. Off by default.
+- **Neural Rendering defaults.** New configurations use Final image placement, which also processes any HUD already drawn, and Fast precision on RTX 20 and RTX 30, with small image differences. Saved settings are kept. Choose Post-SR and Exact to restore the previous defaults.
+- **DirectX 12 performance over time.** Fixes a slowdown that could grow during a session with recent DirectX 12 runtimes.
+- **Shorter DLSS-G warm-up wait.** Reduces stalls of about 50 to 100 ms when a game reaches its world with a supported Streamline version. On by default, with a switch in the menu.
+- **Startup freeze.** Fixes a case where the game could stay frozen at launch while RTX Encore was loading.
+- **Compatibility with other mods.** XeFG and Neural Rendering can stay active when another mod intercepts the same DirectX 12 calls.
+- **DirectX 12 Neural Rendering.** Neural Rendering keeps working when two command lists overlap during a multi-pass render.
+- **NVIDIA 617.42.** Restores experimental XeSS and XeFG Tensor acceleration on this driver.
+- **Menu with frame generation.** With Streamline DLSS Frame Generation on DirectX 12, generated frames no longer distort the menu. The menu also shows the reconstruction that is actually running.
+- **Smooth out X3 / X4.** The automatic choice is now remembered between sessions, so the restart notice no longer returns at every launch.
+- **Graphics capture tools.** Fixes a crash when starting an Nsight capture with DLSS Frame Generation. PIX and RenderDoc are also recognized, but were not tested in game.
+
+The maintainer tested Flow Scale in game. Not every other change was tested in games, and results can vary by game, driver and installed mods.
+
 ## 2.7.0
 
 - **Ray Reconstruction Performance.** Formerly Encore 192. On by default with RR preset F and a qualified RTX 30 runtime. Supports DirectX 12 (The Witcher 3) and Vulkan (DOOM: The Dark Ages). In DOOM the optimization stayed active through 1280 × 720 → 1600 × 900 → 1280 × 720 without restarting. Existing settings are migrated. Pre-SR Neural Rendering takes priority when it can process the frame.

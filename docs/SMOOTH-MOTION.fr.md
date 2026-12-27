@@ -39,6 +39,10 @@ mesure les images affichées, comme NVIDIA FrameView.
 
 Le compteur estime les FPS avec Smooth Motion à **2x** et affiche `2x sm` (par exemple `148/74 fps 2x sm`). Il s’agit d’une estimation, pas d’une mesure des images interpolées affichées.
 
+## Low Latency (expérimental)
+
+Depuis la 2.8.0, **Smooth Motion Low Latency** (`smoothMotionLowLatency`, désactivé par défaut) espace les paires d’images DirectX 12 sans retarder la première. Relancez le jeu pour appliquer.
+
 ## RTX 20
 
 Les RTX 20 nécessitent **NVIDIA 621.01 / 621.14 / 621.24 / 621.35 / 621.40 / 621.47** et un jeu **DirectX 12**. À partir de 1.5.1, les RTX 20

@@ -30,7 +30,7 @@ Options that use more VRAM are off by default.
 
 ## Experimental Pre-SR and A/B comparison
 
-**Post-SR** remains the default. **Pre-SR** applies NR to the render input before
+**Final image** is the default for new configurations from 2.8.0; a saved placement is kept. **Pre-SR** applies NR to the render input before
 DLSS Super Resolution. It uses render size and supports one to four passes, with
 an independent model profile and appearance for each pass. The processing ribbon
 shows the requested order; check the effective mode before comparing results.
@@ -124,7 +124,7 @@ top of the menu shows whether NR is really running, and why not when it is not.
 | **Strength** | 100 % | How strong the effect is, from 0 to 200 %. |
 | **Style** | Default | The look of the image: Default, Natural or Cinematic. |
 | **Passes** | 1 | NR can be applied again to its own result, up to four times. Each pass costs GPU time and VRAM, and more passes do not guarantee a better image. |
-| **Precision** | Exact | NVIDIA engine, RTX 20 and RTX 30: *Fast* reduces NR time, with about 17 % measured on RTX 30 and small image differences. |
+| **Precision** | Fast | NVIDIA engine, RTX 20 and RTX 30: *Fast* reduces NR time, with about 17 % measured on RTX 30 and small image differences. |
 | **NR model preset** | B | With `nvngx_dlssnr.dll` 310.9.16: **B** is a smaller, much faster network, **A** the larger one that 310.8.0 runs, **DLL default** lets the file choose (B). With 310.8.0, every choice runs its single network. It sits beside the SR and RR model presets (**Image quality** tab, Upscaling) and applies live. |
 
 In a local test at 1080p on an RTX 3070 Ti Laptop, network B took about 15 ms of NR time and network A about
@@ -137,7 +137,7 @@ These options have different tradeoffs; their gains are not percentages you can 
 
 | Control | Engine | Default | Benefit and tradeoff |
 | :--- | :--- | :---: | :--- |
-| **Precision: Fast** | NVIDIA on RTX 30 | Exact | Faster processing with a slightly different image. The 17 % measurement above applies to the NVIDIA engine. Restart to apply. |
+| **Precision: Fast** | NVIDIA on RTX 30 | Fast | Faster processing with a slightly different image. The 17 % measurement above applies to the NVIDIA engine. Restart to apply. |
 | **Avoid NR padding** | NVIDIA | Off | Allows a nearby smaller NR size, at most 2 % less per axis. Can change the NR image; does not change the DLSS render size. Applies live. |
 | **NR frames in flight** | NVIDIA, DirectX 12 with Reflex | 0 | Limits outstanding NR frames to 1 or 2; active frame generation uses at least 2. Applies live; its in-game performance effect remains unverified. |
 
@@ -171,8 +171,8 @@ Laptop (2560×1440, DLSS at 58 %, frame generation X3):
 | NR on, Precision Fast | 82 | 76 |
 | NR on, Precision Fast, Resolution Performance | 90 | 83 |
 
-These are **displayed FPS with frame generation X3**, using the NVIDIA NR engine. In this test, going from the
-default to Precision Fast and Resolution Performance raises the displayed frame rate by 18 % (76 to 90 FPS).
+These are **displayed FPS with frame generation X3**, using the NVIDIA NR engine. In this test, going from
+Precision Exact to Precision Fast and Resolution Performance raises the displayed frame rate by 18 % (76 to 90 FPS).
 The 17 % figure concerns NR processing time. These figures apply to the tested DLSS reconstruction path with X3 frame generation.
 
 ## When something does not work
